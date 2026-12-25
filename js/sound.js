@@ -1,10 +1,11 @@
+import { startMusic } from './music.js';
 // Small synthesized sounds for the TV.
 let ctx, out, on = true;
 export function unlock() {
   try {
     ctx ||= new AudioContext();
     ctx.resume();
-    if (!out) { out = ctx.createGain(); out.gain.value = .35; out.connect(ctx.destination); }
+    if (!out) { out = ctx.createGain(); out.gain.value = .35; out.connect(ctx.destination); startMusic(ctx); }
   } catch { /* no audio on this device */ }
 }
 export const toggle = () => (on = !on);

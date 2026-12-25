@@ -1,6 +1,7 @@
 import { Match, SUSPENSE, ROUNDS } from './match.js';
 import { hostRoom, stayAwake, esc, store, testQuery } from './net.js';
 import * as sound from './sound.js';
+import { setScene, toggleMusic, musicOn } from './music.js';
 
 const $ = id => document.getElementById(id);
 const day = { sky: '#c3e4f1', far: '#cfe8c4', mid: '#bfe0bb', near: '#a9d3a5', tree: '#8cc293' };
@@ -146,6 +147,7 @@ const TIMED = ['secret', 'talk', 'vote'];
 function draw() {
   if (!match) return;
   const { s } = match;
+  setScene(s.wait != null ? null : s.phase);
   const shown = s.phase === 'reveal' && s.el >= SUSPENSE;
   const key = JSON.stringify([s.phase, s.round, code, shown, match.cluesShown, s.players.map(p => [p.id, p.name, p.score, p.connected]), s.r && s.r.active.map(id => match.done(id)), s.r?.thief]);
   if (key !== last) {
@@ -180,7 +182,11 @@ $('stage').addEventListener('pointermove', () => {
   hide = setTimeout(() => $('stage').classList.remove('awake'), 2500);
 });
 $('full').onclick = () => (document.fullscreenElement ? document.exitFullscreen() : $('stage').requestFullscreen?.())?.catch?.(() => {});
-$('mute').onclick = e => { e.target.textContent = sound.toggle() ? 'Sound off' : 'Sound on'; };
+$('mute').onclick = e => { e.target.textContent = sound.toggle() ? 'Effects off' : 'Effects on'; };
+const label = () => { $('music').textContent = musicOn() ? 'Music off' : 'Music on'; };
+// The choice is remembered on this device.
+$('music').onclick = () => { store.set('music', toggleMusic()); label(); };
+if (store.get('music') === false) { toggleMusic(); label(); }
 let sure = 0;
 $('over').onclick = e => {
   if (Date.now() - sure < 4000) { match.reset(); sure = 0; e.target.textContent = 'Start over'; update(); return; }

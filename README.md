@@ -9,7 +9,7 @@ A bluffing party game for three or four people. Phones are the controllers and o
 - `play.html`, `js/phone.js`: the phone controller
 - `js/match.js`: the rules, with tests in `test/match.test.js`
 - `js/net.js`: phones connect straight to the TV page. The free public PeerJS service introduces them.
-- `js/art.js`, `js/sound.js`, `css/style.css`: drawings, sounds and styling
+- `js/art.js`, `js/sound.js`, `js/music.js`, `css/style.css`: drawings, sounds, background music and styling
 - `docs/`: the design. `mockups/`: the approved mockups.
 
 There is no build step: any static host works, such as GitHub Pages.
