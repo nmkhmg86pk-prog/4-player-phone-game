@@ -1,6 +1,6 @@
-import { joinRoom, cleanCode, stayAwake, esc, store, testQuery } from './net.js';
-import * as arcade from './phone-arcade.js';
-import * as whereGame from './phone-where.js';
+import { BUILD, joinRoom, cleanCode, stayAwake, esc, store, testQuery } from './net.js?v=0614404d';
+import * as arcade from './phone-arcade.js?v=0614404d';
+import * as whereGame from './phone-where.js?v=0614404d';
 const forgetGames = () => { arcade.forget(); whereGame.forget(); };
 
 const app = document.getElementById('app');
@@ -56,6 +56,8 @@ function enter() {
     },
     message(m) {
       if (!m || typeof m !== 'object') return;
+      // The TV runs a newer or older update than this phone: reload once to match it.
+      if (m.build && m.build !== BUILD && store.get('build', sessionStorage) !== m.build) { store.set('build', m.build, sessionStorage); return location.reload(); }
       if (m.full) return leave('This game already has four players.');
       if (m.again) return hello();
       if (m.phase) { view = m; render(); }

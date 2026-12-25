@@ -1,8 +1,8 @@
 // The phone's screens for Where Is It?: a map to drop a pin on, and the photo.
-import { esc } from './net.js';
-import { GuessMap } from './map.js';
-import { far } from './where.js';
-import { project } from './geo.js';
+import { esc } from './net.js?v=0614404d';
+import { GuessMap } from './map.js?v=0614404d';
+import { far } from './where.js?v=0614404d';
+import { project } from './geo.js?v=0614404d';
 const COLOR = ['#f58ea2', '#ffc93c', '#7ea9ef', '#84cc7b'];
 let last = '', map = null, pinned = false;
 export const forget = () => { last = ''; map = null; };

@@ -1,13 +1,13 @@
-import { Where, far, BEST } from './where.js';
-import { PHOTOS } from './photos.js';
-import { project, AREAS } from './geo.js';
-import { GuessMap } from './map.js';
-import { openRoom } from './host.js';
-import { esc, store } from './net.js';
-import { $, SKY, title, fit, list, lobby, podium, offline, put } from './tv-ui.js';
-import { COLOR } from './tv-arcade.js';
-import * as sound from './sound.js';
-import { setScene } from './music.js';
+import { Where, far, BEST } from './where.js?v=0614404d';
+import { PHOTOS } from './photos.js?v=0614404d';
+import { project, AREAS } from './geo.js?v=0614404d';
+import { GuessMap } from './map.js?v=0614404d';
+import { openRoom } from './host.js?v=0614404d';
+import { esc, store } from './net.js?v=0614404d';
+import { $, SKY, title, fit, list, lobby, podium, offline, put } from './tv-ui.js?v=0614404d';
+import { COLOR } from './tv-arcade.js?v=0614404d';
+import * as sound from './sound.js?v=0614404d';
+import { setScene } from './music.js?v=0614404d';
 
 export const where = p => `Near ${p.near}, ${p.country}`;
 

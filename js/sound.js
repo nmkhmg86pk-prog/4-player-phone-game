@@ -1,4 +1,4 @@
-import { startMusic } from './music.js';
+import { startMusic } from './music.js?v=0614404d';
 // Small synthesized sounds for the TV.
 let ctx, out, on = true;
 export function unlock() {

@@ -1,6 +1,6 @@
 // The rules of Animal Race. No screen or network code here.
-import { KINDS } from './seats.js';
-import { Rounds } from './rounds.js';
+import { KINDS } from './seats.js?v=0614404d';
+import { Rounds } from './rounds.js?v=0614404d';
 
 export const LENGTH = 9000;
 export const JUMP = 130; // height at the top of a jump

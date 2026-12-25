@@ -29,3 +29,5 @@ There is no build step: any static host works, such as GitHub Pages.
 
 ## Third-party files in `vendor/`
 PeerJS 1.5.5 (MIT), qrcode-generator 2.0.4 (MIT), Grandstander font (SIL Open Font License).
+
+Before publishing a change, run `npm run stamp`. It gives the files new addresses, so nobody's browser mixes old and new ones. `npm test` fails if it was forgotten.

@@ -1,6 +1,8 @@
 // Phones talk straight to the TV page over WebRTC. The public PeerJS service only
 // introduces them to each other.
 const PREFIX = 'who-took-the-pie-';
+// Which update of the site this page is running (see tools/stamp.mjs).
+export const BUILD = new URL(import.meta.url).searchParams.get('v') || '';
 const LETTERS = 'BCDFGHJKLMNPQRSTVWXZ';
 export const cleanCode = s => String(s ?? '').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 4);
 

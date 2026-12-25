@@ -1,9 +1,9 @@
-import { Match, SUSPENSE, ROUNDS } from './match.js';
-import { openRoom } from './host.js';
-import { esc } from './net.js';
-import { $, SKY, tag, title, fit, list, lobby, podium, offline, put } from './tv-ui.js';
-import * as sound from './sound.js';
-import { setScene } from './music.js';
+import { Match, SUSPENSE, ROUNDS } from './match.js?v=0614404d';
+import { openRoom } from './host.js?v=0614404d';
+import { esc } from './net.js?v=0614404d';
+import { $, SKY, tag, title, fit, list, lobby, podium, offline, put } from './tv-ui.js?v=0614404d';
+import * as sound from './sound.js?v=0614404d';
+import { setScene } from './music.js?v=0614404d';
 
 const { day, dusk, dawn, gold } = SKY;
 const LABEL = { hat: ['No hat', 'Hat'], boots: ['No boots', 'Boots'], scarf: ['No scarf', 'Scarf'] };

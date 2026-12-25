@@ -1,12 +1,12 @@
 // The front page: pick a game, then hand the screen to it.
-import { store, testQuery } from './net.js';
-import * as sound from './sound.js';
-import { toggleMusic, musicOn } from './music.js';
-import { $ } from './tv-ui.js';
-import * as pieGame from './tv-pie.js';
-import * as paintGame from './tv-paint.js';
-import * as raceGame from './tv-race.js';
-import * as whereGame from './tv-where.js';
+import { store, testQuery } from './net.js?v=0614404d';
+import * as sound from './sound.js?v=0614404d';
+import { toggleMusic, musicOn } from './music.js?v=0614404d';
+import { $ } from './tv-ui.js?v=0614404d';
+import * as pieGame from './tv-pie.js?v=0614404d';
+import * as paintGame from './tv-paint.js?v=0614404d';
+import * as raceGame from './tv-race.js?v=0614404d';
+import * as whereGame from './tv-where.js?v=0614404d';
 
 const GAMES = { pie: pieGame, paint: paintGame, race: raceGame, where: whereGame };
 let game = null;

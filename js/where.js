@@ -1,6 +1,6 @@
 // The rules of Where Is It? No screen or network code here.
-import { Seats } from './seats.js';
-import { km, BOX, AREAS } from './geo.js';
+import { Seats } from './seats.js?v=0614404d';
+import { km, BOX, AREAS } from './geo.js?v=0614404d';
 
 export const ROUNDS = 8;
 export const TIME = { first: 90, look: 60, reveal: 14 };

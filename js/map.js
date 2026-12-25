@@ -1,7 +1,7 @@
 // The Finland and Estonia map, drawn on a canvas. Used by the phone (drag, pinch, tap to
 // pin) and by the TV (shows everyone's pins and the answer).
-import { SIZE, project, unproject, AREAS } from './geo.js';
-import { LAND, LAKES, TOWNS } from './map-data.js';
+import { SIZE, project, unproject, AREAS } from './geo.js?v=0614404d';
+import { LAND, LAKES, TOWNS } from './map-data.js?v=0614404d';
 
 const INK = '#43304f';
 let paths;
