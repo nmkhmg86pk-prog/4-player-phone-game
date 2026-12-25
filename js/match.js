@@ -1,9 +1,9 @@
 // The rules of Who Took the Pie? No screen or network code here.
 // All state lives in `this.s`, plain data, so the TV can save and restore it.
+import { Seats } from './seats.js';
 export const TRAITS = ['hat', 'boots', 'scarf'];
 export const PLACES = ['garden', 'pond', 'library'];
 export const SNACKS = ['apple', 'cookie', 'cheese'];
-export const KINDS = ['rabbit', 'duck', 'badger', 'hedgehog'];
 export const ROUNDS = 5;
 export const TIME = { introFirst: 18, intro: 4, secretFirst: 40, secret: 25, talk: 95, vote: 15, reveal: 20 };
 export const SUSPENSE = 3.5; // seconds before the reveal names the thief
@@ -18,11 +18,9 @@ const OUTFITS = [
 
 const fresh = () => ({ phase: 'lobby', round: 0, players: [], r: null, left: 0, total: 0, el: 0, wait: null });
 
-export class Match {
+export class Match extends Seats {
   constructor(rng = Math.random, saved = null) {
-    this.rng = rng;
-    this.s = saved || fresh();
-    for (const p of this.s.players) p.connected = false;
+    super(rng, saved || fresh());
   }
 
   pick(list) { return list[Math.floor(this.rng() * list.length)]; }
@@ -34,39 +32,7 @@ export class Match {
     }
     return a;
   }
-  player(id) { return this.s.players.find(p => p.id === id); }
-  get online() { return this.s.players.filter(p => p.connected); }
-
-  // Returns the seat number, or null when the room is full.
-  join(token, rawName) {
-    const { players } = this.s;
-    let name = String(rawName ?? '').replace(/[\p{C}\s]+/gu, ' ').trim();
-    name = [...name].slice(0, 10).join('').trim() || 'Player';
-    const same = p => p.name.toLowerCase() === name.toLowerCase();
-    let p = players.find(q => q.token === token) || players.find(q => !q.connected && same(q));
-    if (!p) {
-      if (players.length === 4) {
-        const stale = players.find(q => !q.connected && q.goneFor > WAIT && !this.s.r?.active.includes(q.id));
-        if (!stale) return null;
-        players.splice(players.indexOf(stale), 1);
-      }
-      const id = [0, 1, 2, 3].find(i => !this.player(i));
-      p = { id, kind: KINDS[id], score: 0, thiefs: 0, away: false };
-      players.push(p);
-      players.sort((a, b) => a.id - b.id);
-    }
-    if (p.name !== name) {
-      const base = [...name].slice(0, 8).join('');
-      for (let n = 2; players.some(q => q !== p && same(q)); n++) name = `${base} ${n}`;
-    }
-    Object.assign(p, { token, name, connected: true, goneFor: 0 });
-    return p.id;
-  }
-
-  setConnected(id, on) {
-    const p = this.player(id);
-    if (p) { p.connected = on; p.goneFor = 0; }
-  }
+  inUse(p) { return !!this.s.r?.active.includes(p.id); }
 
   enter(phase, seconds) { Object.assign(this.s, { phase, left: seconds, total: seconds, el: 0, wait: null }); }
 
@@ -151,7 +117,7 @@ export class Match {
 
   tick(dt) {
     const { s } = this;
-    for (const p of s.players) if (!p.connected) p.goneFor = (p.goneFor || 0) + dt;
+    this.countGone(dt);
     if (s.phase === 'lobby') {
       if (s.round === 0) s.players = s.players.filter(p => p.connected || p.goneFor < LOBBY_GONE);
       return;

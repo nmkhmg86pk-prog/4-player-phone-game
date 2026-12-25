@@ -1,4 +1,5 @@
 import { joinRoom, cleanCode, stayAwake, esc, store, testQuery } from './net.js';
+import * as paintGame from './phone-paint.js';
 
 const app = document.getElementById('app');
 const me = store.get('me') || {};
@@ -10,15 +11,16 @@ const cap = s => s[0].toUpperCase() + s.slice(1);
 const names = list => esc(list.length < 2 ? list.join('') : `${list.slice(0, -1).join(', ')} and ${list.at(-1)}`);
 const were = list => (list.length > 1 ? 'were' : 'was');
 const top = v => `<div class="top"><span>${esc(v.name)}</span><span id="left">${['secret', 'talk', 'vote'].includes(v.phase) ? v.left : v.round ? `Round ${v.round} of ${v.rounds}` : code}</span></div>`;
-const paint = (html, color) => {
+const paint = (html, color, cls = '') => {
   app.innerHTML = html;
+  document.body.className = `phone ${cls}`;
   document.body.style.background = color === undefined ? '' : `var(--c${color})`;
 };
 const btn = (act, html, cls = '', off = false) => `<button class="btn ${cls}" data-act='${act}'${off ? ' disabled' : ''}>${html}</button>`;
 const act = (t, v) => JSON.stringify(v === undefined ? { t } : { t, v });
 
 function form(note = '') {
-  view = null; last = '';
+  view = null; last = ''; paintGame.forget();
   paint(`<form class="grow" autocomplete="off"><div class="pic s">${pie()}</div>${note ? `<div class="box" role="alert">${note}</div>` : ''}
     <label for="code">Code on the TV</label><input id="code" class="btn field" maxlength="4" autocapitalize="characters" spellcheck="false" value="${esc(code)}">
     <label for="name">Your name</label><input id="name" class="btn field" maxlength="10" spellcheck="false" autocomplete="off" value="${esc(me.name || '')}">
@@ -45,7 +47,7 @@ function enter() {
   const mine = joinRoom(code, {
     open: () => { misses = 0; hello(); },
     status(why) {
-      last = '';
+      last = ''; paintGame.forget();
       if (why === 'notfound' && ++misses >= 3 && !view) return leave('No game found with that code. Check the TV and try again.');
       paint(`<div class="grow"><div class="pic s">${pie()}</div><h3>${view ? 'Reconnecting...' : 'Joining...'}</h3>${misses || !view ? '' : '<p>Keep this page open</p>'}</div>
         <button class="btn" data-leave>Change code</button>`, view?.id);
@@ -90,6 +92,8 @@ const SCREENS = {
 
 function render() {
   const v = view;
+  if (v.game === 'paint') { last = ''; return paintGame.render(v, paint, m => room?.send(m)); }
+  paintGame.forget();
   const key = JSON.stringify({ ...v, left: 0, wait: v.wait?.names });
   if (key !== last) {
     last = key;

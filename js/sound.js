@@ -27,6 +27,10 @@ const SOUNDS = {
   drum: () => { for (let i = 0; i < 40; i++) note(110 + (i % 2) * 14, i * .08, .1, 'triangle', .15 + i * .012); },
   caught: () => tune([523, 659, 784, 1047], .12, .45),
   escaped: () => tune([392, 370, 349, 330, 0, 262], .16, .4, 'sawtooth', .22),
+  go: () => tune([523, 1047], .1, .3),
+  dash: () => tune([440, 660], .04, .12, 'sine', .25),
+  bump: () => tune([196, 147], .07, .2, 'triangle', .6),
+  splash: () => tune([784, 587, 440, 330], .05, .25, 'sine', .5),
   win: () => tune([523, 523, 523, 698, 880, 784, 880, 1047], .15, .5),
 };
 export function play(name) { if (on && ctx?.state === 'running') SOUNDS[name]?.(); }

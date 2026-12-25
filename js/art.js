@@ -50,7 +50,7 @@ function animal(kind, wear = {}, opt = {}) {
   else for (const x of [80, 120]) o += `<circle cx="${x}" cy="98" r="6.5" fill="${eye}"/>${eye === INK ? `<circle cx="${x + 2}" cy="96" r="2.2" fill="#fff"/>` : ''}`;
   if (kind !== 'badger') for (const x of [66, 134]) o += `<ellipse cx="${x}" cy="114" rx="8" ry="5.5" fill="#f59a9a" opacity=".6"/>`;
   if (kind === 'duck') o += `<path d="M76 114q24-14 48 0q-4 16-24 16t-24-16z" fill="${alt}" ${s}/><path d="M80 116q20 6 40 0" fill="none" ${s}/>`;
-  else o += `<ellipse cx="100" cy="112" rx="7.5" ry="5.5" fill="${kind === 'rabbit' ? '#ee8d98' : INK}"/><path d="M100 118v4m-10 2q5 6 10-2q5 8 10 2" fill="none" ${s} stroke-width="3.5"/>`;
+  else o += `<ellipse cx="100" cy="112" rx="7.5" ry="5.5" fill="${kind === 'rabbit' ? '#ee8d98' : INK}"/><path d="M100 118v4m-10 2q5 6 10-2q5 8 10 2" fill="none" ${s}/>`;
   // scarf and hat sit on top
   if (wear.scarf) o += `<path d="M118 152l12 42 18-6-10-40z" fill="${SCARF}" ${s}/><path d="M56 138q44 24 88 0l3 17q-47 24-94 0z" fill="${SCARF}" ${s}/>`;
   if (wear.hat) o += hatShape(100, 62, s);
@@ -66,6 +66,9 @@ function pieArt() {
   return `<path d="M4 30h92l-12 26q-34 8-68 0z" fill="#c9d4e6" ${s}/><path d="M2 30q4-30 48-30t48 30q-6 10-14 0-8 10-17 0-8 10-17 0-8 10-17 0-8 10-17 0-8 10-14 0z" fill="#f0b566" ${s}/><path d="M34 14l6 8M50 10v10M66 14l-6 8" ${s} fill="none"/>`;
 }
 const pie = () => `<svg viewBox="-3 -5 106 68" aria-hidden="true">${pieArt()}</svg>`;
+
+// a paint roller with a stripe of paint
+const roller = () => `<svg viewBox="0 0 120 100" aria-hidden="true"><path d="M6 60h66v26q-6 8-12 0-7 12-14 0-7 9-14 0-7 7-13 0-7 5-13 0z" fill="#f58ea2"/><g stroke="${INK}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M76 34h20v24H62v10" fill="none"/><rect x="4" y="16" width="72" height="36" rx="10" fill="#f58ea2"/><rect x="54" y="66" width="16" height="30" rx="6" fill="#7ea9ef"/></g><path d="M16 28h40" stroke="#fbb3c0" stroke-width="6" stroke-linecap="round"/></svg>`;
 
 // one item for a clue; has=false draws it struck out
 function item(kind, has = true) {

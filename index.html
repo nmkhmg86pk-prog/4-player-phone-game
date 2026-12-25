@@ -1,14 +1,15 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>Who Took the Pie?</title>
+<html lang="en"><head><meta charset="utf-8"><title>Animal Party Games</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="A bluffing party game for three or four people. Phones are the controllers and one screen is the TV.">
+<meta name="description" content="Party games for up to four people. Phones are the controllers and one screen is the TV.">
 <link rel="icon" href="icon.svg"><link rel="stylesheet" href="css/style.css"></head>
 <body class="phone">
 <main id="front" class="scr"><div class="grow">
-<div id="frontpie" class="pic s"></div><h1>Who Took the Pie?</h1><p>A bluffing game for three or four people.</p>
-<button id="host" class="btn go">Use this screen as the TV</button>
-<a id="joinlink" class="btn" href="play.html">Join with a phone</a></div></main>
+<h1>Animal Party Games</h1><p>Using this screen as the TV? Pick a game.</p>
+<div class="games"><button class="btn" data-game="paint"><div id="art-paint"></div>Paint the Floor<small>1 to 4 players</small></button>
+<button class="btn" data-game="pie"><div id="art-pie"></div>Who Took the Pie?<small>3 or 4 players</small></button></div>
+<a id="joinlink" class="btn go" href="play.html">I’m on a phone: join</a></div></main>
 <div id="stage" class="stage" hidden><div id="scene"></div><div id="veil"></div>
-<div class="tools"><button id="full">Full screen</button><button id="music">Music off</button><button id="mute">Effects off</button><button id="over">Start over</button></div></div>
+<div class="tools"><button id="full">Full screen</button><button id="music">Music off</button><button id="mute">Effects off</button><button id="over">Start over</button><button id="menu">Other games</button></div></div>
 <script src="vendor/peerjs.min.js"></script><script src="vendor/qrcode.js"></script><script src="js/art.js"></script>
 <script type="module" src="js/tv.js"></script></body></html>

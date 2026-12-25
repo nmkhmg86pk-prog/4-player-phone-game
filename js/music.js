@@ -9,9 +9,11 @@ const MOODS = {
     tune: '9 . . 8 9 . . . | 4 . . . . . 0 2 | 5 . . 4 5 . . . | 4 . . . . . . . | 9 . . 8 9 . 12 . | 9 . . . . . . . | 5 . 4 . 2 . . . | -4 . . . . . . .' },
   chat: { bpm: 76, vol: .55, chords: [F, C, Dm, C, F, Am, G, C],
     tune: '9 . . . . . 7 . | . . . . . . . . | 5 . . . . . 4 . | . . . . . . . . | 9 . . . . . 12 . | . . . . . . . . | 7 . . . . . 2 . | . . . . . . . .' },
+  chase: { bpm: 126, vol: .9, chords: [C, F, C, G, Am, F, G, C],
+    tune: '0 . 4 . 7 . 4 . | 9 . 7 . 5 . . . | 7 . 4 . 0 . 4 . | 2 . . . . . -1 . | 0 . 4 . 9 . 7 . | 5 . 9 . 12 . 9 . | 7 . 5 . 2 . -1 . | 0 . . . . . . .' },
 };
 for (const m of Object.values(MOODS)) m.tune = m.tune.split('|').map(b => b.trim().split(/\s+/).map(n => (n === '.' ? null : +n)));
-const FOR = { lobby: 'village', final: 'village', intro: 'sneaky', secret: 'sneaky', vote: 'sneaky', talk: 'chat', reveal: null };
+const FOR = { lobby: 'village', final: 'village', intro: 'sneaky', secret: 'sneaky', vote: 'sneaky', talk: 'chat', reveal: null, 'paint-lobby': 'village', 'paint-play': 'chase', 'paint-final': 'village' };
 
 const hz = n => 261.63 * 2 ** (n / 12);
 function pluck(ctx, out, n, at, len, vol, type) {

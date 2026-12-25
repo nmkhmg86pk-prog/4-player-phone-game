@@ -9,6 +9,7 @@ const local = ['localhost', '127.0.0.1'].includes(location.hostname);
 const port = local && Number(new URLSearchParams(location.search).get('broker'));
 const OPTIONS = port ? { host: location.hostname, port, path: '/', secure: false } : {};
 export const testQuery = port ? `&broker=${port}` : '';
+export const testSeconds = port ? Number(new URLSearchParams(location.search).get('secs')) : 0;
 
 // on: {open(code), status(ok), message(conn, data), close(conn)}
 export function hostRoom(savedCode, on) {

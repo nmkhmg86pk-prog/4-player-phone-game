@@ -49,6 +49,19 @@ button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:tran
 .veil{position:absolute;inset:0;background:#43304fcc;display:grid;place-items:center;z-index:3}.veil .card{padding:3cqw 5cqw;text-align:center;max-width:76cqw}
 .warn{position:absolute;left:50%;translate:-50%;top:1cqw;z-index:4;padding:.6cqw 1.6cqw;font-size:1.8cqw}
 
+/* Paint the Floor on the TV */
+.floorbg{background:#c3e4f1}
+#arena{position:absolute;left:3cqw;top:9.6cqw;width:94cqw;height:44.65cqw;border:.4cqw solid var(--ink);border-radius:2cqw}
+.hud{position:absolute;left:3cqw;right:3cqw;top:1.2cqw;height:7.4cqw;display:grid;grid-template-columns:1fr 1fr 9cqw 1fr 1fr;gap:1.2cqw}
+.pc{border:.35cqw solid var(--ink);border-radius:1.6cqw;padding:.7cqw 1.3cqw 0;display:grid;grid-template-columns:1fr auto;align-content:center;white-space:nowrap;font-weight:800;line-height:1.1}
+.pc span{font-size:3.4cqw;grid-row:1/3;grid-column:2;align-self:center}.pc .tight{font-size:1.8cqw}.pc i{font-style:normal;font-size:1.8cqw;letter-spacing:.2cqw}
+.clock{background:var(--paper);border:.35cqw solid var(--ink);border-radius:1.6cqw;font-size:5cqw;font-weight:800;display:grid;place-items:center;padding-top:.6cqw}
+.call{position:absolute;inset:9.6cqw 0 0;display:grid;place-content:center;text-align:center;gap:2cqw}
+.say{background:var(--paper);border:.4cqw solid var(--ink);border-radius:2cqw;padding:1.6cqw 3cqw 1.2cqw;font-size:4cqw;font-weight:800}
+.num{font-size:15cqw;font-weight:800;line-height:1;height:15cqw}
+.result{position:absolute;left:18cqw;width:64cqw;top:15cqw;padding:2.6cqw 3.4cqw;display:grid;gap:1.2cqw}
+.res{display:grid;grid-template-columns:17.5cqw auto 1fr;align-items:center;gap:1.2cqw;font-size:2.8cqw}
+
 /* Phone and front page: sized in --u so they fit short and wide screens too */
 .phone{--u:min(1vw,.55vh,5px);--u:min(1vw,.55dvh,5px);background:var(--lilac);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .scr{min-height:100%;width:min(100%,calc(100*var(--u)));margin:auto;padding:calc(6*var(--u)) calc(6*var(--u)) max(calc(6*var(--u)),env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:calc(4*var(--u));font-size:max(16px,calc(6.2*var(--u)));line-height:1.2;font-weight:600;text-align:center}
@@ -68,5 +81,21 @@ button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:tran
 .field{background:#fff;text-align:center;font-size:max(18px,calc(8*var(--u)));user-select:text;-webkit-user-select:text}
 label{font-weight:800}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:calc(3*var(--u))}
-@media(orientation:landscape) and (max-height:500px) and (min-width:480px) and (pointer:coarse){.phone::before{content:'Turn your phone upright for bigger buttons';display:block;text-align:center;padding:8px;background:var(--ink);color:var(--paper);font-weight:700}}
+/* Thumb pad */
+.phone.pad{position:fixed;inset:0;overflow:hidden;overscroll-behavior:none}
+.pad .scr{width:100%;height:100%;padding:14px max(14px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));gap:12px}
+.pad .top{font-size:24px}
+.padwrap{flex:1;min-height:0;display:grid;grid-template-rows:minmax(0,1fr) 26%;gap:14px}
+#pad{position:relative;background:#fff8ea99;border:4px solid var(--ink);border-radius:28px;touch-action:none;overflow:hidden}
+#ring{position:absolute;left:50%;top:50%;width:min(44vmin,190px);aspect-ratio:1;translate:-50% -50%;border:4px dashed var(--ink);border-radius:50%;pointer-events:none;display:grid;place-items:center}
+#knob{width:46%;aspect-ratio:1;background:var(--ink);border-radius:50%}
+#tip{position:absolute;left:0;right:0;bottom:12px;pointer-events:none}
+#dash{height:100%;font-size:34px;border-width:4px;border-radius:28px;background:#f0b566;touch-action:none}
+#dash.charging{animation:charge 1.6s linear}
+@keyframes charge{0%{background:var(--paper);opacity:.5}99%{background:var(--paper);opacity:.8}}
+@media(orientation:landscape){.padwrap{grid-template-rows:none;grid-template-columns:1.6fr 1fr}.pad .top{font-size:18px}}
+#front h1{font-size:calc(12*var(--u))}#front .go{font-size:calc(7*var(--u))}
+.games{display:grid;grid-template-columns:1fr 1fr;gap:calc(4*var(--u))}
+.games .btn{flex-direction:column;gap:calc(2*var(--u));justify-content:start;line-height:1.1}.games .btn div{height:calc(28*var(--u));width:100%}.games small{font-size:max(14px,calc(4.6*var(--u)));font-weight:600}
+@media(orientation:landscape) and (max-height:500px) and (min-width:480px) and (pointer:coarse){.phone:not(.pad)::before{content:'Turn your phone upright for bigger buttons';display:block;text-align:center;padding:8px;background:var(--ink);color:var(--paper);font-weight:700}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
