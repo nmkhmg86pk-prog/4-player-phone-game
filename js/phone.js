@@ -1,5 +1,7 @@
 import { joinRoom, cleanCode, stayAwake, esc, store, testQuery } from './net.js';
 import * as arcade from './phone-arcade.js';
+import * as whereGame from './phone-where.js';
+const forgetGames = () => { arcade.forget(); whereGame.forget(); };
 
 const app = document.getElementById('app');
 const me = store.get('me') || {};
@@ -20,7 +22,7 @@ const btn = (act, html, cls = '', off = false) => `<button class="btn ${cls}" da
 const act = (t, v) => JSON.stringify(v === undefined ? { t } : { t, v });
 
 function form(note = '') {
-  view = null; last = ''; arcade.forget();
+  view = null; last = ''; forgetGames();
   paint(`<form class="grow" autocomplete="off"><div class="pic s">${pie()}</div>${note ? `<div class="box" role="alert">${note}</div>` : ''}
     <label for="code">Code on the TV</label><input id="code" class="btn field" maxlength="4" autocapitalize="characters" spellcheck="false" value="${esc(code)}">
     <label for="name">Your name</label><input id="name" class="btn field" maxlength="10" spellcheck="false" autocomplete="off" value="${esc(me.name || '')}">
@@ -47,7 +49,7 @@ function enter() {
   const mine = joinRoom(code, {
     open: () => { misses = 0; hello(); },
     status(why) {
-      last = ''; arcade.forget();
+      last = ''; forgetGames();
       if (why === 'notfound' && ++misses >= 3 && !view) return leave('No game found with that code. Check the TV and try again.');
       paint(`<div class="grow"><div class="pic s">${pie()}</div><h3>${view ? 'Reconnecting...' : 'Joining...'}</h3>${misses || !view ? '' : '<p>Keep this page open</p>'}</div>
         <button class="btn" data-leave>Change code</button>`, view?.id);
@@ -92,6 +94,8 @@ const SCREENS = {
 
 function render() {
   const v = view;
+  if (v.game === 'where') { last = ''; arcade.forget(); return whereGame.render(v, paint, m => room?.send(m)); }
+  whereGame.forget();
   if (v.game) { last = ''; return arcade.render(v, paint, m => room?.send(m)); }
   arcade.forget();
   const key = JSON.stringify({ ...v, left: 0, wait: v.wait?.names });

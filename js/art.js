@@ -73,6 +73,9 @@ const roller = () => `<svg viewBox="0 0 120 100" aria-hidden="true"><path d="M6 
 // a checkered finishing flag
 const flag = () => `<svg viewBox="0 0 120 100" aria-hidden="true"><path d="M26 12q24-12 44 0t40 0v50q-20 12-40 0t-44 0z" fill="#ffffff"/>${[0, 1, 2, 3, 4, 5].map(i => `<path d="M${26 + (i % 3) * 28 + (i > 2 ? 14 : 0)} ${i > 2 ? 37 : 10}h14v25h-14z" fill="${INK}"/>`).join('')}<g stroke="${INK}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M26 12q24-12 44 0t40 0v50q-20 12-40 0t-44 0z" fill="none"/><path d="M26 8v86"/></g></svg>`;
 
+// a folded map with a pin
+const mapPin = () => `<svg viewBox="0 0 120 100" aria-hidden="true"><g stroke="${INK}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M10 36l32-10 36 10 32-10v58l-32 10-36-10-32 10z" fill="#cfe8c4"/><path d="M42 26v58M78 36v58" fill="none"/><path d="M60 72q-22-24-22-42a22 22 0 0 1 44 0q0 18-22 42z" fill="#e4605c"/><circle cx="60" cy="30" r="8" fill="#ffffff"/></g></svg>`;
+
 // one item for a clue; has=false draws it struck out
 function item(kind, has = true) {
   const s = `stroke="${INK}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"`;

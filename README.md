@@ -4,6 +4,7 @@ Party games where phones are the controllers and one device is the screen shared
 
 - **Paint the Floor** (1 to 4 players): drive your animal with your thumb and cover the most floor in your color.
 - **Animal Race** (1 to 4 players): tap to run, jump over logs and puddles, first to the finish wins.
+- **Where Is It?** (1 to 4 players): see a photo from Finland or Estonia, drop your pin on the map, closest wins.
 - **Who Took the Pie?** (3 or 4 players): a bluffing game about finding the pie thief.
 
 **To play:** open the site on a laptop, pick a game, and scan the code with each phone. Everyone needs internet, and the same Wi-Fi works best.
@@ -12,7 +13,8 @@ Party games where phones are the controllers and one device is the screen shared
 - `index.html`, `js/tv.js`: the front page and TV controls
 - `js/paint.js` (rules), `js/tv-paint.js` (TV): Paint the Floor
 - `js/race.js` (rules), `js/tv-race.js` (TV): Animal Race
-- `js/rounds.js` (rounds and wins), `js/tv-arcade.js` (TV), `js/phone-arcade.js` (phone): shared by those two
+- `js/where.js` (rules), `js/tv-where.js` (TV), `js/phone-where.js` (phone), `js/map.js` (map), `js/geo.js` (distances), `js/photos.js` and `photos/` (the photos): Where Is It? `tools/build-map.mjs` rebuilds the map; `credits.html` lists every photographer and license
+- `js/rounds.js` (rounds and wins), `js/tv-arcade.js` (TV), `js/phone-arcade.js` (phone): shared by Paint the Floor and Animal Race
 - `js/match.js` (rules), `js/tv-pie.js` (TV): Who Took the Pie?
 - `play.html`, `js/phone.js`: the phone, for every game
 - `js/seats.js`, `js/host.js`, `js/net.js`: seats, the room, and connections. Phones connect straight to the TV page; the free public PeerJS service introduces them.

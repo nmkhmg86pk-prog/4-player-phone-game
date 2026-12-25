@@ -13,7 +13,7 @@ const MOODS = {
     tune: '0 . 4 . 7 . 4 . | 9 . 7 . 5 . . . | 7 . 4 . 0 . 4 . | 2 . . . . . -1 . | 0 . 4 . 9 . 7 . | 5 . 9 . 12 . 9 . | 7 . 5 . 2 . -1 . | 0 . . . . . . .' },
 };
 for (const m of Object.values(MOODS)) m.tune = m.tune.split('|').map(b => b.trim().split(/\s+/).map(n => (n === '.' ? null : +n)));
-const FOR = { lobby: 'village', final: 'village', intro: 'sneaky', secret: 'sneaky', vote: 'sneaky', talk: 'chat', reveal: null, 'arcade-lobby': 'village', 'arcade-play': 'chase', 'arcade-final': 'village' };
+const FOR = { lobby: 'village', final: 'village', intro: 'sneaky', secret: 'sneaky', vote: 'sneaky', talk: 'chat', reveal: null, 'where-lobby': 'village', 'where-look': 'chat', 'where-reveal': 'chat', 'where-final': 'village', 'arcade-lobby': 'village', 'arcade-play': 'chase', 'arcade-final': 'village' };
 
 const hz = n => 261.63 * 2 ** (n / 12);
 function pluck(ctx, out, n, at, len, vol, type) {

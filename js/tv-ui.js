@@ -30,7 +30,7 @@ export function lobby(game, code, { heading, art, note, button }) {
 }
 export const podium = (ps, won, label) => {
   const top = Math.max(1, ...ps.map(p => p.points));
-  return `<div class="at podium">${ps.map(p => `<div><div class="${won(p) ? 'hop' : ''}" style="height:${won(p) ? 23 : 17}cqw">${animal(p.kind, {}, { happy: 1, pie: label === 'pie' && won(p) })}</div><div class="step" style="height:${5 + 11 * p.points / top}cqw;background:var(--c${p.id})">${esc(p.name)} ${p.points}</div></div>`).join('')}</div>
+  return `<div class="at podium">${ps.map(p => `<div><div class="${won(p) ? 'hop' : ''}" style="height:${won(p) ? 23 : 17}cqw">${animal(p.kind, {}, { happy: 1, pie: label === 'pie' && won(p) })}</div><div class="step" style="height:${5 + 11 * p.points / top}cqw;background:var(--c${p.id});font-size:${fit(`${p.name} ${p.points}`, 2.7, 19)}cqw">${esc(p.name)} ${p.points}</div></div>`).join('')}</div>
     <button class="tvbtn at" style="right:3cqw;top:13cqw;font-size:2.4cqw" data-start>Play again</button>`;
 };
 export const offline = room => room.online ? '' : `<div class="in" style="pointer-events:none"><div class="card warn">${room.code ? 'Reconnecting. New phones can’t join yet' : 'Connecting to the internet...'}</div></div>`;
