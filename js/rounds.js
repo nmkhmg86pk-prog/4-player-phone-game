@@ -1,6 +1,6 @@
 // What the action games share: short rounds, first to three wins, and computer
 // animals in every seat without a phone. A game supplies setup(), step(dt) and best().
-import { Seats, KINDS } from './seats.js?v=6233645e';
+import { Seats, KINDS } from './seats.js?v=897fccc7';
 export const WINS = 3;
 export const COUNT_FIRST = 7, COUNT = 3.5, END = 7;
 

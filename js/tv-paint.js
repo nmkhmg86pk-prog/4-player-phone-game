@@ -1,7 +1,7 @@
-import { Paint, SECONDS } from './paint.js?v=6233645e';
-import { arcade, sprites, icon, label, W, H, COLOR } from './tv-arcade.js?v=6233645e';
-import { testSeconds } from './net.js?v=6233645e';
-import * as sound from './sound.js?v=6233645e';
+import { Paint, SECONDS } from './paint.js?v=897fccc7';
+import { arcade, sprites, icon, label, W, H, COLOR } from './tv-arcade.js?v=897fccc7';
+import { testSeconds } from './net.js?v=897fccc7';
+import * as sound from './sound.js?v=897fccc7';
 
 const WORD = { fast: 'Fast!', big: 'Big brush!', splash: 'Splash!' };
 const ICON = {

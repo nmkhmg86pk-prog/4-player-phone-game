@@ -1,11 +1,11 @@
 // The TV side shared by the action games: lobby, scores along the top, countdown,
 // round results and the winner. Each game draws its own arena on a canvas.
-import { WINS } from './rounds.js?v=6233645e';
-import { openRoom } from './host.js?v=6233645e';
-import { esc } from './net.js?v=6233645e';
-import { $, SKY, title, fit, lobby, podium, offline, put } from './tv-ui.js?v=6233645e';
-import * as sound from './sound.js?v=6233645e';
-import { setScene } from './music.js?v=6233645e';
+import { WINS } from './rounds.js?v=897fccc7';
+import { openRoom } from './host.js?v=897fccc7';
+import { esc } from './net.js?v=897fccc7';
+import { $, SKY, title, fit, lobby, podium, offline, put } from './tv-ui.js?v=897fccc7';
+import * as sound from './sound.js?v=897fccc7';
+import { setScene } from './music.js?v=897fccc7';
 
 export const W = 1600, H = 760;
 export const COLOR = ['#f58ea2', '#ffc93c', '#7ea9ef', '#84cc7b'];

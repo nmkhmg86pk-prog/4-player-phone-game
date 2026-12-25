@@ -63,7 +63,7 @@ button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:tran
 .res{display:grid;grid-template-columns:17.5cqw auto 1fr;align-items:center;gap:1.2cqw;font-size:2.8cqw}
 
 /* Where Is It? on the TV. Google's logo and credits sit along the bottom: keep them clear. */
-.gmap,.gstreet{width:100%;height:100%}.fullstreet,.bigmap,.mapbox,.side #street{isolation:isolate}.fullstreet{position:absolute;inset:0}
+.gmap,.gstreet{width:100%;height:100%}.fullstreet,.bigmap,.mapbox,.side #street{isolation:isolate}.offstage{position:fixed;left:-900px;top:0;width:400px;height:300px}.fullstreet{position:absolute;inset:0}
 .spot{right:2cqw;top:2cqw;width:9cqw;height:7.4cqw}
 .chips{position:absolute;left:2cqw;top:8.4cqw;display:grid;gap:.8cqw;justify-items:start;pointer-events:none}.chips .tag{font-size:2cqw}
 .bigmap{position:absolute;left:0;top:0;width:60cqw;height:100%}

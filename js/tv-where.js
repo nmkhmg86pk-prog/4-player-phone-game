@@ -1,11 +1,11 @@
-import { Where, far, ROUNDS, STEPS } from './where.js?v=6233645e';
-import { loadGoogle, PinMap, Street } from './google.js?v=6233645e';
-import { openRoom } from './host.js?v=6233645e';
-import { esc, store } from './net.js?v=6233645e';
-import { $, SKY, title, fit, list, lobby, podium, offline, put } from './tv-ui.js?v=6233645e';
-import { COLOR } from './tv-arcade.js?v=6233645e';
-import * as sound from './sound.js?v=6233645e';
-import { setScene } from './music.js?v=6233645e';
+import { Where, far, ROUNDS, STEPS } from './where.js?v=897fccc7';
+import { loadGoogle, PinMap, Street } from './google.js?v=897fccc7';
+import { openRoom } from './host.js?v=897fccc7';
+import { esc, store } from './net.js?v=897fccc7';
+import { $, SKY, title, fit, list, lobby, podium, offline, put } from './tv-ui.js?v=897fccc7';
+import { COLOR } from './tv-arcade.js?v=897fccc7';
+import * as sound from './sound.js?v=897fccc7';
+import { setScene } from './music.js?v=897fccc7';
 
 // Google gives 5000 Street View pictures a month for free. Stop well before that.
 const FREE = 4000, GAME = ROUNDS * (STEPS + 1);
@@ -100,7 +100,10 @@ export function open(state) {
       const key = $('gkey').value.trim();
       if (!key) return;
       store.set('gkey', key);
-      if (google === 'refused') return location.reload(); // Google's code takes one key per page
+      if (google === 'refused') { // Google's code takes one key per page
+        store.set('match', { game: 'where', s: game.s }, sessionStorage); // come back to this game
+        return location.reload();
+      }
       connect(); draw();
     };
   }

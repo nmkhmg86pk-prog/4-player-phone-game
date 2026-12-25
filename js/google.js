@@ -26,6 +26,10 @@ export class PinMap {
     this.map = new maps.Map(this.el, { center: { lat: 61.8, lng: 26 }, zoom: 5, disableDefaultUI: true, zoomControl: !!onPin, clickableIcons: false, gestureHandling: 'greedy', keyboardShortcuts: false, minZoom: 3 });
     this.map.addListener('click', e => onPin?.(e.latLng.lat(), e.latLng.lng()));
     this.things = [];
+    // Google only checks the key once a map is really on the page, so start it out of sight.
+    const wait = Object.assign(document.createElement('div'), { className: 'offstage' });
+    wait.append(this.el);
+    document.body.append(wait);
   }
   // Finland and Estonia
   home() { this.map.fitBounds({ south: 57.6, north: 66.2, west: 21, east: 31 }, 0); }

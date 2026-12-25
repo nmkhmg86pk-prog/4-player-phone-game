@@ -1,6 +1,6 @@
 // The rules of Where Is It? No screen, network or Google code here.
-import { Seats } from './seats.js?v=6233645e';
-import { km, BOX, AREAS, TOWNS, PLACES } from './geo.js?v=6233645e';
+import { Seats } from './seats.js?v=897fccc7';
+import { km, BOX, AREAS, TOWNS, PLACES } from './geo.js?v=897fccc7';
 
 export const ROUNDS = 8;
 export const STEPS = 12; // how far everyone together may walk from each place

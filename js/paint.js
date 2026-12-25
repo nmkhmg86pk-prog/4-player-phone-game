@@ -1,6 +1,6 @@
 // The rules of Paint the Floor. No screen or network code here.
-import { KINDS } from './seats.js?v=6233645e';
-import { Rounds } from './rounds.js?v=6233645e';
+import { KINDS } from './seats.js?v=897fccc7';
+import { Rounds } from './rounds.js?v=897fccc7';
 
 export const W = 1600, H = 760, CELL = 20, COLS = W / CELL, ROWS = H / CELL;
 export const SECONDS = 75;

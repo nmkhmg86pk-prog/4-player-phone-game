@@ -1,6 +1,6 @@
 // Runs the TV's side of a room: seats phones, passes on their taps, sends them their view.
-import { BUILD, hostRoom, stayAwake, store } from './net.js?v=6233645e';
-import * as sound from './sound.js?v=6233645e';
+import { BUILD, hostRoom, stayAwake, store } from './net.js?v=897fccc7';
+import * as sound from './sound.js?v=897fccc7';
 
 // onAct returns false when a tap changes nothing the phones need to hear about.
 export function openRoom(gameName, game, draw, onAct = () => {}) {
