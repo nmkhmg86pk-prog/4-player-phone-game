@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hollow Oak</title>
+<meta name="description" content="Four friends climb a hollow tree together. A jump-and-run puzzle game for one to four players: phones are the controllers and one screen is the TV.">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Hollow Oak">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+/* Inside a hollow tree at sunset. Teal is always Newt, amber Beetle, white Mouse, magenta Hedgehog. */
+@font-face{font-family:Grandstander;src:url(../vendor/grandstander.woff2);font-weight:100 900;font-display:swap}
+:root{color-scheme:dark;--heart:#3a1c33;--bark:#24101f;--cream:#fff1d6;--teal:#2fb9c4;--amber:#f59a1b;--ink:#2a1224;--white:#f1eaf2;--rose:#f0569b}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bark);color:var(--cream);font:18px/1.45 "Atkinson Hyperlegible",Verdana,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+h1,h2,.big{font-family:Grandstander,"Trebuchet MS",sans-serif;font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
+p{margin:0}
+button{font:700 18px/1.2 "Atkinson Hyperlegible",Verdana,sans-serif;color:var(--ink);background:var(--cream);border:0;border-radius:16px;min-height:56px;padding:12px 24px;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:4px solid #fff;outline-offset:3px}
+button:disabled{opacity:.55}
+[hidden]{display:none!important}
+.view{position:fixed;inset:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#scene{position:fixed;inset:0;width:100%;height:100%}
+#pick{display:flex;flex-direction:column;align-items:flex-start;gap:18px;padding:clamp(24px,6vw,72px)}
+#pick h1{font-size:clamp(44px,9vw,100px)}
+#pick p{max-width:27em}
+#pick div{display:flex;flex-wrap:wrap;gap:12px}
+#pick div button+button{background:var(--amber)}
+#codeBox{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--heart);padding:16px;border-radius:20px}#codeBox label{width:100%;font-weight:700}
+#code{font:700 26px/1 "Atkinson Hyperlegible",Verdana,sans-serif;letter-spacing:.12em;text-transform:uppercase;width:7em;height:56px;padding:0 14px;border-radius:16px;border:0;background:var(--cream);color:var(--ink);user-select:text;-webkit-user-select:text}
+</style>
+<canvas id="scene" aria-hidden="true"></canvas>
+<main id="pick" class="view">
+  <h1>Hollow Oak</h1>
+  <p>Four friends climb an old tree. None of them can do it alone. For one to four players.</p>
+  <div><button id="asTv">Use as the big screen</button><button id="asPhone">Use as a controller</button></div>
+  <form id="codeBox" hidden><label for="code">Code from the big screen</label><input id="code" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false"><button>Join</button></form>
+</main>
+
+<style>
+#tv{pointer-events:none}#tv button{pointer-events:auto}
+#hud{position:absolute;inset:0 0 auto;display:flex;justify-content:space-between;gap:3vmin;align-items:flex-start;padding:calc(1vmin + env(safe-area-inset-top)) 3vmin}
+#hud .big{font-size:clamp(17px,3.3vmin,36px)}
+#hint{position:absolute;left:50%;top:9vmin;transform:translateX(-50%);background:var(--cream);color:var(--ink);font-weight:700;font-size:clamp(17px,3.2vmin,36px);line-height:1.25;padding:1.4vmin 3vmin;border-radius:2.4vmin;max-width:80vw;text-align:center;transition:opacity .5s}
+#card{position:absolute}
+#card h1{font-size:clamp(38px,9vmin,104px)}
+#card p{font-size:clamp(18px,3.1vmin,34px);max-width:25em;margin-top:1.4vmin}
+.lobby #card{left:5vmin;top:6vmin;width:min(56vw,110vmin)}
+.over #card{left:50%;top:50%;transform:translate(-50%,-50%);background:var(--cream);color:var(--ink);padding:5vmin 6vmin;border-radius:4vmin;width:max-content;max-width:88vw}
+.paused #card{left:5vmin;top:12vmin;transform:none}
+.over #card h1{font-size:clamp(34px,7.5vmin,84px)}
+#seats{display:flex;gap:2vmin;margin-top:2.6vmin;flex-wrap:wrap}
+#seats div{font-size:clamp(17px,2.8vmin,30px);font-weight:700;padding:1.2vmin 2.4vmin;border-radius:14px;color:var(--ink);background:var(--teal)}
+#seats .beetle{background:var(--amber)}#seats .mouse{background:var(--white)}#seats .hedgehog{background:var(--rose)}#seats .off{background:#5a3050;color:#d9c3d2}
+#levels{display:flex;align-items:center;gap:12px;margin-top:2.4vmin;font-weight:700;font-size:clamp(17px,2.8vmin,30px)}
+#levels button{min-width:56px;padding:8px}
+#qr{position:absolute;right:4vmin;bottom:5vmin;background:#fff;color:var(--ink);padding:1.8vmin;border-radius:18px;text-align:center;width:clamp(180px,34vmin,380px)}
+#qr svg{display:block;width:100%}#qr b{display:block;font-size:clamp(16px,2.5vmin,26px);line-height:1.2;margin-top:1vmin}
+#tools{position:absolute;right:3vmin;top:calc(2vmin + env(safe-area-inset-top));display:flex;gap:10px}
+#tools button{min-height:48px;font-size:16px;padding:10px 18px;background:#5a3050;color:var(--cream)}
+</style>
+<section id="tv" class="view" hidden>
+  <div id="hud" hidden><span class="big" id="name"></span><span class="big" id="found"></span></div>
+  <div id="hint" hidden></div>
+  <div id="card"><h1 id="ct"></h1><p id="cp"></p><div id="seats"></div>
+    <div id="levels"><button id="prev" aria-label="Earlier level">◀</button><span id="which"></span><button id="next" aria-label="Later level">▶</button></div></div>
+  <div id="qr"></div>
+  <div id="tools"><button id="pickLevel">Choose level</button><button id="full">Full screen</button><button id="leaveTv">Leave</button></div>
+</section>
+
+<style>
+#phone{background:var(--heart);touch-action:none}
+#phone.newt{background:#12707b}#phone.beetle{background:#a35507}#phone.mouse{background:#6d6075}#phone.hedgehog{background:#a8296c}
+#pad{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+#stick,#jump{position:relative;touch-action:none}
+#stick i{position:absolute;border-radius:50%;translate:-50% -50%;pointer-events:none}
+#base{width:168px;height:168px;background:rgba(0,0,0,.24);left:50%;top:62%}
+#knob{width:82px;height:82px;background:var(--cream);left:50%;top:62%}
+#jump{background:none;border-radius:0;padding:0;min-height:0}
+#jump span{position:absolute;left:50%;top:62%;translate:-50% -50%;width:min(44vw,58vh,210px);aspect-ratio:1;border-radius:50%;background:var(--cream);display:grid;place-content:center;font-size:30px;color:var(--ink);box-shadow:0 10px 0 rgba(0,0,0,.28)}
+#jump.on span{transform:translateY(8px);box-shadow:0 2px 0 rgba(0,0,0,.28)}
+#menu{position:absolute;left:50%;top:max(10px,env(safe-area-inset-top));transform:translateX(-50%);min-height:46px;padding:8px 20px;font-size:16px;background:rgba(0,0,0,.28);color:var(--cream)}
+#menu.ask{background:var(--cream);color:var(--ink)}
+#who{position:absolute;left:max(18px,env(safe-area-inset-left));top:max(12px,env(safe-area-inset-top));font:800 22px/1.6 Grandstander,sans-serif;pointer-events:none}
+#switch{position:absolute;right:max(14px,env(safe-area-inset-right));top:max(10px,env(safe-area-inset-top));min-height:52px;font-size:17px;padding:8px 18px}
+#msg{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:safe center;align-items:flex-start;gap:14px;padding:max(24px,env(safe-area-inset-top)) max(28px,env(safe-area-inset-right)) 24px max(28px,env(safe-area-inset-left));background:inherit;overflow:auto;z-index:2;touch-action:pan-y}
+#msg h2{font-size:clamp(30px,9vmin,50px)}#msg p{font-size:19px;max-width:31em}
+#msg div{display:flex;flex-wrap:wrap;gap:12px}
+#ready,#again{font-size:20px;min-height:62px}
+#msg .quiet{background:rgba(0,0,0,.26);color:var(--cream)}
+</style>
+<section id="phone" class="view" hidden>
+  <div id="pad" hidden>
+    <div id="stick" aria-label="Joystick"><i id="base"></i><i id="knob"></i></div>
+    <button id="jump"><span>Jump</span></button>
+  </div>
+  <b id="who" hidden></b><button id="menu" hidden>Menu</button><button id="switch" hidden>Switch</button>
+  <div id="msg"><h2 id="mt"></h2><p id="mp"></p>
+    <div><button id="ready" hidden></button><button id="again" hidden>Restart level</button><button id="swap" class="quiet" hidden>Change character</button><button id="resume" class="quiet" hidden>Keep playing</button><button id="without" hidden>Play on without them</button><button id="leave" class="quiet">This isn't a controller</button></div></div>
+</section>
+
+<script src="../vendor/peerjs.min.js?v=cbb766f4"></script>
+<script src="../vendor/qrcode.js?v=cbb766f4"></script>
+<script src="engine.js?v=cbb766f4"></script>
+<script src="levels.js?v=cbb766f4"></script>
+<script src="net.js?v=cbb766f4"></script>
+<script src="art.js?v=cbb766f4"></script>
+<script src="tv.js?v=cbb766f4"></script>
+<script src="phone.js?v=cbb766f4"></script>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const save = v => { try { sessionStorage.setItem('oak4-mode', v); } catch {} };
+  const load = () => { try { return sessionStorage.getItem('oak4-mode'); } catch { return null; } };
+  const go = (mode, code) => { save(mode); $('pick').hidden = true; NET.start(mode, code); mode === 'tv' ? TV.start() : PHONE.start(); };
+  const back = () => { save(''); try { sessionStorage.removeItem('oak4-code'); } catch {} if (location.hash) location.hash = ''; NET.leave().finally(() => location.reload()); };
+  $('asTv').onclick = () => { TV.unlockSound(); go('tv'); };
+  $('asPhone').onclick = () => { $('codeBox').hidden = false; $('code').focus(); };
+  $('codeBox').onsubmit = e => { e.preventDefault(); const c = $('code').value.trim().toUpperCase(); if (/^[A-Z]{5}$/.test(c)) go('phone', c); };
+  $('leave').onclick = $('leaveTv').onclick = back;
+  TV.backdrop();
+  const mode = load();
+  const link = location.hash.match(/^#join-([A-Z]{5})$/)?.[1]; let kept = null; try { kept = sessionStorage.getItem('oak4-code'); } catch {}
+  addEventListener('hashchange', () => { if (/^#join-/.test(location.hash)) location.reload(); });
+  if (link) go('phone', link); else if (mode === 'tv') go('tv'); else if (mode === 'phone' && kept) go('phone', kept);
+}
+</script>
+</body>
+</html>
