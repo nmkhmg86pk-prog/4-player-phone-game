@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { Paint, W, TIME, WINS } from '../js/paint.js';
+import { Paint, W } from '../js/paint.js';
+import { WINS } from '../js/rounds.js';
 const seeded = n => () => { n = (n * 1664525 + 1013904223) >>> 0; return n / 2 ** 32; };
 const room = (n = 2, seed = 1, secs) => { const g = new Paint(seeded(seed), null, secs); ['Ana', 'Ben', 'Cy', 'Dee'].slice(0, n).forEach(x => g.join('t' + x, x)); return g; };
 const until = (g, phase) => { for (let i = 0; i < 40000 && g.s.phase !== phase; i++) g.tick(1 / 60); assert.equal(g.s.phase, phase); };

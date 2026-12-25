@@ -2,13 +2,14 @@
 //   node test/e2e.cjs match   rounds 1 to 3
 //   node test/e2e.cjs end     rounds 4 and 5, the winner, and play again
 //   node test/e2e.cjs paint   Paint the Floor, then switching games
+//   node test/e2e.cjs race    Animal Race, then switching games
 //   node test/e2e.cjs drops   wrong code, full room, refreshes and drop-outs
 // Uses a matchmaking server on this computer. To test the live site and the public
 // PeerJS service instead: SITE=https://.../4-player-phone-game/ node test/e2e.cjs match
 const http = require('http'), fs = require('fs'), path = require('path'), assert = require('assert/strict');
 const { chromium, devices } = require('playwright');
 const { PeerServer } = require('peer');
-const ROOT = path.join(__dirname, '..'), SHOTS = process.env.SHOTS, PART = process.argv[2], DROPS = PART === 'drops', END = PART === 'end', BROKER = { match: 9017, drops: 9018, end: 9019, paint: 9020 }[PART];
+const ROOT = path.join(__dirname, '..'), SHOTS = process.env.SHOTS, PART = process.argv[2], DROPS = PART === 'drops', END = PART === 'end', BROKER = { match: 9017, drops: 9018, end: 9019, paint: 9020, race: 9021 }[PART];
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
 const web = http.createServer((q, r) => {
   const f = path.join(ROOT, path.normalize(new URL(q.url, 'http://x').pathname).replace(/\/$/, '/index.html'));
@@ -26,7 +27,7 @@ async function paint({ tv, browser, shot, watch, errors, link, live }) {
   await shot(tv, 'paint-lobby'); await shot(phones[0], 'pp-lobby');
   await phones[0].click('.go');
   await has(tv, 'Cover the most floor'); await shot(tv, 'paint-count');
-  const pct = i => tv.evaluate(k => parseInt(document.querySelector('#pct' + k).textContent), i);
+  const pct = i => tv.evaluate(k => parseInt(document.querySelector('#val' + k).textContent), i);
   const drag = async (p, dx, dy) => { const b = await p.locator('#pad').boundingBox(); await p.mouse.move(b.x + b.width / 2, b.y + b.height / 2); await p.mouse.down(); await p.mouse.move(b.x + b.width / 2 + dx, b.y + b.height / 2 + dy, { steps: 3 }); };
   await phones[0].waitForSelector('#pad'); await shot(phones[0], 'pp-pad');
   await tv.waitForFunction(() => !document.querySelector('.call'), null, { timeout: 15000 });
@@ -43,7 +44,7 @@ async function paint({ tv, browser, shot, watch, errors, link, live }) {
   await tv.reload(); await has(tv, 'Cover the most').catch(() => has(tv, 'Round'));
   await phones[0].waitForSelector('#pad', { timeout: 30000 });
   await phones[1].goto('about:blank');
-  await tv.waitForFunction(() => !document.querySelector('.call') && parseInt(document.querySelector('#pct1')?.textContent) >= 2, null, { timeout: 25000 });
+  await tv.waitForFunction(() => !document.querySelector('.call') && parseInt(document.querySelector('#val1')?.textContent) >= 2, null, { timeout: 25000 });
   console.log('ok TV refresh, computer covers a dropped phone');
   await phones[1].goto(link(code)); if (await phones[1].locator('#name').count()) await phones[1].click('.go');
   await phones[1].waitForSelector('#pad,.pic');
@@ -57,6 +58,42 @@ async function paint({ tv, browser, shot, watch, errors, link, live }) {
   console.log('ok switching games keeps the phones');
   assert.deepEqual(errors, []); console.log('PASS'); process.exit(0);
 }
+async function race({ tv, browser, shot, watch, errors, link, live }) {
+  const has = (p, t, ms = 20000) => p.waitForFunction(x => document.body.innerText.includes(x), t, { timeout: ms });
+  await tv.click('[data-game=race]');
+  await tv.waitForFunction(() => /^[A-Z]{4}$/.test(document.querySelector('#code')?.textContent));
+  const code = await tv.textContent('#code'), phones = [];
+  for (const [n, d] of [['Ana', 'iPhone 13'], ['Maximilian', 'iPhone 13 landscape']]) {
+    const p = watch(await (await browser.newContext({ ...devices[d], defaultBrowserType: undefined })).newPage(), n);
+    await p.goto(link(code)); await p.fill('#name', n); await p.click('.go'); await has(p, 'You’re the'); phones.push(p);
+  }
+  await shot(tv, 'race-lobby'); await phones[0].click('.go');
+  await has(tv, 'Run to the finish'); await shot(tv, 'race-count');
+  await phones[0].waitForSelector('#run'); await shot(phones[0], 'pr-pad'); await shot(phones[1], 'pr-land');
+  // Ana taps and jumps now and then; Maximilian does nothing and only jogs.
+  const go = () => tv.waitForFunction(() => !document.querySelector('.call'), null, { timeout: 25000 });
+  const drive = async (p, until) => { for (let i = 0; !(await until()); i++) { await (await p.$(i % 9 === 8 ? '#jump' : '#run'))?.tap({ timeout: 500 }).catch(() => {}); await p.waitForTimeout(110); if (i > 250) throw Error('race never ended'); } };
+  await go();
+  let n = 0; await drive(phones[0], () => ++n > 22);
+  await shot(tv, 'race-play');
+  const place = i => tv.textContent('#val' + i);
+  assert.ok(await place(0) < await place(1), `Ana ${await place(0)}, Maximilian ${await place(1)}`);
+  console.log('ok joining, running, jumping');
+  if (live) { assert.deepEqual(errors, []); console.log('PASS'); process.exit(0); }
+  await drive(phones[0], () => phones[0].evaluate(() => document.body.innerText.includes('You finished')));
+  await shot(phones[0], 'pr-done');
+  await has(tv, 'wins the race!'); await shot(tv, 'race-end');
+  await tv.waitForTimeout(1200);
+  await tv.evaluate(() => { const m = JSON.parse(sessionStorage['pie-match']); m.s.wins = [2, 2, 2, 2]; sessionStorage['pie-match'] = JSON.stringify(m); location.reload(); });
+  await go(); await phones[0].waitForSelector('#run', { timeout: 20000 });
+  await has(tv, 'wins!', 45000); await phones[0].click('text=Play again'); await has(tv, 'Run to the finish');
+  console.log('ok finish, TV refresh, winner, play again');
+  await tv.click('#menu', { force: true }); await tv.click('#menu', { force: true });
+  await tv.click('[data-game=paint]'); await has(tv, 'the Floor'); await has(tv, 'Maximilian', 30000); await has(tv, 'Ana', 30000);
+  await phones[0].click('.go'); await phones[0].waitForSelector('#pad');
+  console.log('ok switching games keeps the phones');
+  assert.deepEqual(errors, []); console.log('PASS'); process.exit(0);
+}
 (async () => {
   const SITE = process.env.SITE;
   if (!SITE) PeerServer({ port: BROKER, host: '127.0.0.1', path: '/' });
@@ -67,9 +104,9 @@ async function paint({ tv, browser, shot, watch, errors, link, live }) {
   const errors = [], watch = (p, n) => { p.on('pageerror', e => errors.push(`${n}: ${e.message}`)); p.on('response', r => r.status() >= 400 && errors.push(`${n}: ${r.status()} ${r.url()}`)); return p; };
   const tv = watch(await browser.newPage({ viewport: { width: 1280, height: 720 } }), 'tv');
   const shot = async (p, n) => { if (SHOTS) { await p.waitForTimeout(700); await p.screenshot({ path: `${SHOTS}/${n}.png` }); } };
-  await tv.goto(`${base}?${q}${PART === 'paint' ? '&secs=8' : ''}`);
+  await tv.goto(`${base}?${q}${['paint', 'race'].includes(PART) ? '&secs=8' : ''}`);
   await shot(tv, 'front');
-  if (PART === 'paint') return paint({ tv, browser, shot, watch, errors, link: c => `${base}play.html?r=${c}${q}`, live: !!SITE });
+  if (PART === 'paint' || PART === 'race') return { paint, race }[PART]({ tv, browser, shot, watch, errors, link: c => `${base}play.html?r=${c}${q}`, live: !!SITE });
   await tv.click('[data-game=pie]');
   await tv.waitForFunction(() => /^[A-Z]{4}$/.test(document.querySelector('#code')?.textContent));
   const code = await tv.textContent('#code');

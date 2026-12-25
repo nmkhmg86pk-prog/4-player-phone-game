@@ -4,8 +4,8 @@
   "type": "module",
   "scripts": {
     "start": "npx --yes http-server -p 8080 -c-1 .",
-    "test": "node --test test/match.test.js test/paint.test.js test/art.test.js",
-    "e2e": "node test/e2e.cjs match & a=$!; node test/e2e.cjs end & b=$!; node test/e2e.cjs paint & d=$!; node test/e2e.cjs drops; c=$?; wait $a && wait $b && wait $d && exit $c"
+    "test": "node --test test/match.test.js test/paint.test.js test/race.test.js test/art.test.js",
+    "e2e": "node test/e2e.cjs match & a=$!; node test/e2e.cjs end & b=$!; node test/e2e.cjs paint & d=$!; node test/e2e.cjs race & e=$!; node test/e2e.cjs drops; c=$?; wait $a && wait $b && wait $d && wait $e && exit $c"
   },
   "devDependencies": { "peer": "1.0.2" }
 }

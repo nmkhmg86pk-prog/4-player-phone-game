@@ -70,6 +70,9 @@ const pie = () => `<svg viewBox="-3 -5 106 68" aria-hidden="true">${pieArt()}</s
 // a paint roller with a stripe of paint
 const roller = () => `<svg viewBox="0 0 120 100" aria-hidden="true"><path d="M6 60h66v26q-6 8-12 0-7 12-14 0-7 9-14 0-7 7-13 0-7 5-13 0z" fill="#f58ea2"/><g stroke="${INK}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M76 34h20v24H62v10" fill="none"/><rect x="4" y="16" width="72" height="36" rx="10" fill="#f58ea2"/><rect x="54" y="66" width="16" height="30" rx="6" fill="#7ea9ef"/></g><path d="M16 28h40" stroke="#fbb3c0" stroke-width="6" stroke-linecap="round"/></svg>`;
 
+// a checkered finishing flag
+const flag = () => `<svg viewBox="0 0 120 100" aria-hidden="true"><path d="M26 12q24-12 44 0t40 0v50q-20 12-40 0t-44 0z" fill="#ffffff"/>${[0, 1, 2, 3, 4, 5].map(i => `<path d="M${26 + (i % 3) * 28 + (i > 2 ? 14 : 0)} ${i > 2 ? 37 : 10}h14v25h-14z" fill="${INK}"/>`).join('')}<g stroke="${INK}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M26 12q24-12 44 0t40 0v50q-20 12-40 0t-44 0z" fill="none"/><path d="M26 8v86"/></g></svg>`;
+
 // one item for a clue; has=false draws it struck out
 function item(kind, has = true) {
   const s = `stroke="${INK}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"`;

@@ -1,4 +1,5 @@
-// The phone's screens for Paint the Floor: a thumb pad and a dash button.
+// The phone's screens for the action games. Paint the Floor has a thumb pad and a dash
+// button; Animal Race has a run button and a jump button.
 import { esc } from './net.js';
 let last = '', dashAt = 0;
 export const forget = () => { last = ''; };
@@ -7,20 +8,24 @@ const COLOR = ['pink', 'yellow', 'blue', 'green'];
 const big = (v, h, mood, button) => `<div class="grow"><h3>${h}</h3><div class="pic">${animal(v.kind, {}, { happy: mood })}</div></div>${button ? `<button class="btn go" data-act='{"t":"start"}'>${button}</button>` : ''}`;
 
 export function render(v, paint, send) {
-  const pad = v.phase === 'count' || v.phase === 'play';
-  const key = JSON.stringify([pad || v.phase, v.id, v.name, v.won]);
+  const pad = (v.phase === 'count' || v.phase === 'play') && !v.done;
+  const key = JSON.stringify([v.game, pad || v.phase, v.id, v.name, v.won, v.done]);
   if (key !== last) {
     last = key;
     const top = `<div class="top"><span>${esc(v.name)}</span><span id="pc"></span></div>`;
-    if (pad) {
+    if (pad && v.game === 'race') {
+      paint(`${top}<div class="padwrap duo"><button id="run" class="btn">Run!<small>Tap fast</small></button><button id="jump" class="btn">Jump!</button></div>`, v.id, 'pad');
+      for (const t of ['run', 'jump']) document.getElementById(t).addEventListener('pointerdown', e => { e.preventDefault(); send({ t }); if (t === 'jump') navigator.vibrate?.(20); });
+    } else if (v.done) paint(`${top}${big(v, `You finished ${v.done}!`, 1)}`, v.id);
+    else if (pad) {
       paint(`${top}<div class="padwrap"><div id="pad"><div id="ring"><div id="knob"></div></div><p id="tip">Put your thumb here and drag</p></div><button id="dash" class="btn">Dash!</button></div>`, v.id, 'pad');
       wire(send);
     } else if (v.phase === 'lobby') paint(`${top}${big(v, `You’re the ${v.kind}!`, 1, 'Start')}<p>Your color is ${COLOR[v.id]}</p>`, v.id);
-    else if (v.phase === 'end') paint(top + big(v, v.won ? 'You won the round!' : 'Next round soon!', v.won), v.id);
+    else if (v.phase === 'end') paint(top + big(v, v.won ? v.game === 'race' ? 'You won the race!' : 'You won the round!' : v.game === 'race' ? 'Next race soon!' : 'Next round soon!', v.won), v.id);
     else paint(top + big(v, v.won ? 'You win!' : 'Good game!', 1, 'Play again'), v.id);
   }
   const pc = document.getElementById('pc');
-  if (pc) pc.textContent = pad ? `${v.percent}%` : v.round ? `${v.wins} ${v.wins === 1 ? 'win' : 'wins'}` : '';
+  if (pc) pc.textContent = pad ? v.info : v.round ? `${v.wins} ${v.wins === 1 ? 'win' : 'wins'}` : '';
 }
 
 function wire(send) {

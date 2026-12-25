@@ -5,11 +5,13 @@ import { toggleMusic, musicOn } from './music.js';
 import { $ } from './tv-ui.js';
 import * as pieGame from './tv-pie.js';
 import * as paintGame from './tv-paint.js';
+import * as raceGame from './tv-race.js';
 
-const GAMES = { pie: pieGame, paint: paintGame };
+const GAMES = { pie: pieGame, paint: paintGame, race: raceGame };
 let game = null;
 $('art-pie').innerHTML = pie();
 $('art-paint').innerHTML = roller();
+$('art-race').innerHTML = flag();
 if (testQuery) $('joinlink').href += '?' + testQuery.slice(1);
 for (const b of document.querySelectorAll('[data-game]')) b.onclick = () => open(b.dataset.game, null);
 
