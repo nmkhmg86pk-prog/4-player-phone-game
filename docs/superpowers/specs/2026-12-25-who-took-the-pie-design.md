@@ -1,6 +1,6 @@
 # Who Took the Pie?: design
 
-**Status: proposed, awaiting approval.** Next step after approval: mockups of the TV and phone screens, then the build.
+**Status: approved 2026-12-25.** Next step: mockups of the TV and phone screens, then the build.
 
 **Intent:** a bluffing party game for three or four people of mixed ages. One device shows the game (shared to a TV); phones are controllers. No app or account. A match lasts about 15 minutes.
 

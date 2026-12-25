@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Who Took the Pie? Mockups</title>
+<meta name="claude:search" content="Mockups for a party bluffing game played with phones as controllers and a shared TV screen. Shows the TV and phone screens for each step: join, secret roles, clues, voting, reveal and final score. Soft pastel storybook style with cartoon animals in a woodland village.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Grandstander;src:url(grandstander.woff2) format('woff2');font-weight:100 900}
+:root{color-scheme:light;--ink:#43304f;--paper:#fff8ea;--butter:#ffe39a;--ana:#f9b9c0;--ben:#ffd766;--cy:#b9cdf0;--dee:#c5e5bd}
+*{box-sizing:border-box;min-width:0;margin:0}
+body{background:#fff8ea;color:var(--ink);font:500 17px/1.5 Grandstander,'Trebuchet MS',sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.05;font-weight:800;text-wrap:balance}
+header{background:#c3e4f1;padding:36px 20px 30px}
+header>div,section>div{max-width:1240px;margin:auto}
+header h1{font-size:clamp(34px,6vw,52px)}header p{max-width:62ch;margin-top:10px}
+section{padding:36px 20px 44px}
+section h2{font-size:clamp(26px,4vw,36px)}section .note{max-width:66ch;margin:8px 0 20px}
+.set{display:grid;grid-template-columns:minmax(0,2.35fr) minmax(0,1fr);gap:28px;align-items:center}
+.phones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+figure figcaption{font-size:15px;margin-top:8px;text-align:center}
+@media(max-width:1000px){.set{grid-template-columns:minmax(0,1fr)}.phones{max-width:560px;margin:auto;width:100%}}
+svg{display:block;width:100%;height:100%}
+/* TV */
+.tv{container-type:inline-size;aspect-ratio:16/9;border:10px solid #43304f;border-radius:18px;overflow:hidden;position:relative}
+@media(max-width:600px){.tv{border-width:5px;border-radius:10px}}
+.tv>.in{position:absolute;inset:0;font-size:2.3cqw;line-height:1.15;font-weight:700}
+.bg{position:absolute;inset:0}
+.at{position:absolute}
+.big{font-size:5.4cqw;font-weight:800;line-height:1}
+.card{background:var(--paper);border:.35cqw solid var(--ink);border-radius:2cqw}
+.row{position:absolute;left:4cqw;right:4cqw;bottom:2cqw;display:grid;grid-template-columns:repeat(4,1fr);gap:2cqw;text-align:center}
+.who .a{height:20cqw}.who svg{overflow:visible}
+.tag{display:inline-flex;align-items:center;justify-content:center;gap:.8cqw;padding:.7cqw 1.4cqw;border:.35cqw solid var(--ink);border-radius:1.4cqw;font-weight:800;white-space:nowrap}
+.tag svg{width:4.2cqw;height:3.6cqw}
+.line{position:absolute;left:19cqw;width:60cqw;top:11.5cqw;display:grid;grid-template-columns:repeat(3,1fr);gap:4cqw}
+.line::before{content:"";position:absolute;left:-19cqw;right:-21cqw;top:1cqw;height:3cqw;border-bottom:.4cqw solid var(--ink);border-radius:50%;top:-1.6cqw}
+.clue{text-align:center;padding:1.2cqw;position:relative;font-weight:800;font-size:2.7cqw}
+.clue:nth-child(1){rotate:-2deg}.clue:nth-child(3){rotate:2deg}
+.clue::before{content:"";position:absolute;left:50%;top:-1.8cqw;width:1.3cqw;height:3.4cqw;margin-left:-.65cqw;background:#f0b566;border:.3cqw solid var(--ink);border-radius:.5cqw}
+.clue svg{height:8cqw}
+/* phone */
+.ph{container-type:inline-size;aspect-ratio:9/18;border:6px solid var(--ink);border-radius:26px;overflow:hidden;background:#e4daf5}
+.ph>.in{height:100%;padding:7cqw 6cqw 6cqw;display:flex;flex-direction:column;gap:4cqw;font-size:6.4cqw;line-height:1.2;font-weight:600;text-align:center}
+.ph h3{font-size:10.5cqw}.ph .top{display:flex;justify-content:space-between;font-size:5.6cqw;font-weight:800}
+.ph .btn{border:1cqw solid var(--ink);border-radius:5cqw;background:var(--paper);font-weight:800;padding:3cqw;display:flex;align-items:center;justify-content:center;gap:4cqw}
+.ph .btn svg{width:17cqw;height:14cqw;flex:none}.ph .go{background:#f0b566;font-size:8cqw;padding:5cqw}
+.ph .on{background:#ffe08a;box-shadow:0 0 0 1.4cqw #43304f}
+.ph .grow{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:4cqw}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:3cqw}.three .btn{flex-direction:column;gap:1cqw;padding:2.5cqw 1cqw;font-size:5.4cqw}.three .btn svg{width:100%;height:14cqw}
+.fill{flex:1;min-height:0}.fill .btn{justify-content:center;font-size:6cqw}.three.fill .btn svg{height:22cqw}
+.paperbox{background:var(--paper);border-radius:5cqw;padding:4cqw}
+.qr{fill:var(--ink)}
+footer{padding:28px 20px 50px;background:#c3e4f1}footer>div{max-width:1240px;margin:auto}footer p{max-width:66ch}
+</style></head><body>
+<header><div><h1>Who Took the Pie?</h1><p>The TV and phone screens for one round, in order. The names, answers and scores are made up. In this example Cy the badger is the thief.</p></div></header>
+<main id="main"></main>
+<footer><div><p>These are still pictures, so the buttons don't do anything yet.</p></div></footer>
+<script src="art.js"></script>
+<script>{
+const P=[
+ {n:'Ana',k:'rabbit',c:'--ana',w:{hat:1,boots:1,scarf:1},at:'garden'},
+ {n:'Ben',k:'duck',c:'--ben',w:{boots:1},at:'pond'},
+ {n:'Cy',k:'badger',c:'--cy',w:{hat:1},at:'pond'},
+ {n:'Dee',k:'hedgehog',c:'--dee',w:{scarf:1},at:'library'}];
+const day={sky:'#c3e4f1',far:'#cfe8c4',mid:'#bfe0bb',near:'#a9d3a5',tree:'#8cc293'};
+const dusk={sky:'#8f86c4',far:'#8fa3bd',mid:'#7f97b0',near:'#a9b8d6',tree:'#6b86a0',night:1};
+const dawn={sky:'#fbd3cf',far:'#e3e6bd',mid:'#d2e0b5',near:'#bdd8a8',tree:'#a4c694'};
+const gold={sky:'#ffe39a',far:'#e6e3a6',mid:'#d3dc9e',near:'#bcd394',tree:'#a2c083'};
+const tag=(p,x='')=>`<span class="tag" style="background:var(${p.c})">${x||p.n}</span>`;
+const row=(f,o=()=>({}))=>`<div class="row">${P.map((p,i)=>`<div class="who"><div class="a">${animal(p.k,p.w,o(p,i))}</div>${f(p,i)}</div>`).join('')}</div>`;
+// decorative code, not scannable
+const qr=()=>{let r='';const eye=(x,y)=>`<path d="M${x} ${y}h7v7h-7zM${x+1} ${y+1}v5h5v-5z" fill-rule="evenodd"/><rect x="${x+2}" y="${y+2}" width="3" height="3"/>`;
+ for(let y=0;y<21;y++)for(let x=0;x<21;x++){if((x<8&&y<8)||(x>12&&y<8)||(x<8&&y>12))continue;if((x*7+y*13+x*y*3)%5<2)r+=`<rect x="${x}" y="${y}" width="1.03" height="1.03"/>`}
+ return `<svg class="qr" viewBox="0 0 21 21">${r}${eye(0,0)}${eye(14,0)}${eye(0,14)}</svg>`};
+const tv=(bg,h)=>`<figure><div class="tv"><div class="in">${village(bg)}${h}</div></div><figcaption>TV</figcaption></figure>`;
+const ph=(cap,h,bg)=>`<figure><div class="ph"${bg?` style="background:var(${bg})"`:''}><div class="in">${h}</div></div><figcaption>${cap}</figcaption></figure>`;
+const top=(n,t)=>`<div class="top"><span>${n}</span><span>${t}</span></div>`;
+const clues=[['hat',1,'Hat'],['boots',1,'Boots'],['scarf',0,'No scarf']];
+const timer=(l,t)=>`<div class="at" style="z-index:1;right:3cqw;top:2.5cqw;width:13cqw;height:13cqw">${pieTimer(l,t)}</div>`;
+const S=[
+['Join','Scan the code and type a name. Each player gets an animal and a color for the whole match.',
+ tv(day,`<div class="at big" style="left:4cqw;top:4cqw;font-size:7cqw">Who Took<br>the Pie?</div>
+ <div class="at" style="left:42cqw;top:7cqw;width:15cqw">${pie()}</div>
+ <div class="at card" style="right:4cqw;top:3.5cqw;width:31cqw;padding:1.6cqw;display:flex;gap:1.6cqw;align-items:center"><div style="width:16cqw;height:16cqw;flex:none">${qr()}</div><div>Scan to play<div style="font-size:1.8cqw;margin-top:1.4cqw">or enter</div><div class="big" style="font-size:4cqw">BKTM</div></div></div>
+ ${row((p,i)=>i<3?tag(p):`<span class="tag" style="background:var(--paper)">Join in!</span>`)}`),
+ [ph('Typing a name',`<div class="grow"><div style="width:44cqw;margin:auto">${pie()}</div><h3>What's your name?</h3><div class="btn" style="background:#fff;justify-content:start;padding:4.5cqw">Ana<span style="border-left:1cqw solid;height:7cqw;margin-left:-3cqw"></span></div><div class="btn go">Join</div></div>`),
+  ph('Waiting to start',`${top('Ana','BKTM')}<div class="grow"><div style="height:74cqw">${animal('rabbit',{}, {happy:1})}</div><h3>You're the rabbit!</h3></div><div class="btn go">Start</div>`,'--ana')]],
+['Secret roles','Both roles use the same screen color and the same number of taps, so a glance across the sofa gives nothing away.',
+ tv(dusk,`<div class="at big" style="left:0;right:0;top:5cqw;text-align:center;color:#fff8ea">Shh! Look at your phone</div>${timer(.6,'15')}
+ <div class="at" style="left:0;right:0;top:13cqw;text-align:center;color:#fff8ea;font-size:3cqw">Someone took the pie last night</div>${row((p,i)=>tag(p,i%2?p.n+': thinking':p.n+': ready'))}`),
+ [ph('Helper',`${top('Ben','15')}<h3>You're a helper</h3><div class="paperbox">Find the pie thief!</div><b>Where were you?</b><div class="three fill">${['garden','pond','library'].map(k=>`<div class="btn${k=='pond'?' on':''}">${place(k)}${k[0].toUpperCase()+k.slice(1)}</div>`).join('')}</div><b>What snack did you have?</b><div class="three fill">${['apple','cookie','cheese'].map(k=>`<div class="btn${k=='cookie'?' on':''}">${snack(k)}${k[0].toUpperCase()+k.slice(1)}</div>`).join('')}</div>`),
+  ph('Thief',`${top('Cy','15')}<h3>You're the thief</h3><div class="paperbox">Don't get caught!</div><b>Pretend you were at</b><div class="three fill">${['garden','pond','library'].map(k=>`<div class="btn${k=='pond'?' on':''}">${place(k)}${k[0].toUpperCase()+k.slice(1)}</div>`).join('')}</div><b>Fake one clue</b><div class="three fill">${[['hat',0,'No hat'],['boots',1,'Boots'],['scarf',1,'Scarf']].map(([k,h,t])=>`<div class="btn${k=='boots'?' on':''}">${item(k,h)}${t}</div>`).join('')}</div>`)]],
+['Clues and talking','The clues hang on a washing line and stay up while everyone argues. Match them to the outfits: one is fake. Here only Dee is cleared.',
+ tv(dawn,`<div class="at big" style="left:3cqw;top:3cqw;font-size:4.2cqw">One clue is fake!</div>${timer(.7,'52')}
+ <div class="line">${clues.map(([k,h,t])=>`<div class="card clue">${item(k,h)}${t}</div>`).join('')}</div>
+ ${row(p=>`<span class="tag" style="background:var(${p.c})">${p.n}${place(p.at)}</span>`)}`),
+ [ph('Ben knows something',`${top('Ben','52')}<div class="grow"><div style="height:36cqw">${place('pond')}</div><h3>You were at the pond</h3><div class="paperbox">Cy says they were there too.<br><b>You didn't see them!</b></div></div><div class="btn">More time</div>`),
+  ph('Ana saw nobody',`${top('Ana','52')}<div class="grow"><div style="height:36cqw">${place('garden')}</div><h3>You were in the garden</h3><div class="paperbox">Nobody else was there.<br><b>Who do you believe?</b></div></div><div class="btn">More time</div>`)]],
+['Vote','Everyone votes in secret. The TV shows who has voted, never who they chose.',
+ tv(day,`<div class="at big" style="left:0;right:0;top:5cqw;text-align:center;font-size:6.4cqw">Who took the pie?</div>${timer(.55,'8')}
+ <div class="at" style="left:43cqw;top:14cqw;width:14cqw">${pie()}</div>${row((p,i)=>tag(p,p.n+(i==3?': choosing':': voted')))}`),
+ [ph('Choosing',`${top('Dee','8')}<h3>Who did it?</h3><div class="grow" style="gap:4cqw">${P.slice(0,3).map(p=>`<div class="btn" style="background:var(${p.c});font-size:9cqw;padding:1.5cqw 4cqw;flex:1;min-height:0"><span style="width:30cqw;height:44cqw">${animal(p.k,p.w).replace('<svg','<svg style="width:100%;height:100%"')}</span>${p.n}</div>`).join('')}</div>`),
+  ph('Voted',`${top('Ana','8')}<div class="grow"><h3>You chose Cy</h3><div style="height:78cqw">${animal('badger',P[2].w)}</div><div class="paperbox">Tap to change your mind</div></div>`)]],
+['Reveal','The thief steps forward with the pie, the fake clue is shown, and points go up.',
+ tv(gold,`<div class="at" style="left:3cqw;bottom:2cqw;width:34cqw;height:45cqw">${animal('badger',P[2].w,{pie:1,happy:1})}</div>
+ <div class="at big" style="left:40cqw;top:4cqw;font-size:7.4cqw">It was Cy!</div><div class="at" style="left:40cqw;top:12.6cqw;font-size:3.2cqw">Caught by Ana and Ben</div>
+ <div class="at card" style="left:40cqw;top:18cqw;width:56cqw;padding:1.2cqw 2cqw;display:flex;align-items:center;gap:2cqw;font-size:3cqw"><span style="width:9cqw;height:8cqw">${item('boots',1)}</span><span>The boots clue was fake</span></div>
+ <div class="at" style="left:40cqw;top:31cqw;width:56cqw;display:grid;gap:.9cqw">${[[P[0],4,2],[P[3],3,0],[P[1],2,2],[P[2],0,0]].map(([p,t,g])=>`<div style="display:grid;grid-template-columns:8cqw 1fr;align-items:center"><b>${p.n}</b><div style="display:flex;align-items:center;gap:1cqw"><span style="width:${t*8}cqw;height:4cqw;background:var(${p.c});border:.35cqw solid var(--ink);border-radius:1cqw;${t?'':'display:none'}"></span><b>${t}</b>${g?`<span>(+${g})</span>`:''}</div></div>`).join('')}</div>`),
+ [ph('A good guess',`${top('Ana','Round 2 of 5')}<div class="grow"><h3>You got it!</h3><div style="height:74cqw">${animal('rabbit',P[0].w,{happy:1})}</div><div style="font-size:15cqw;font-weight:800">+2 points</div></div>`,'--ana'),
+  ph('The thief',`${top('Cy','Round 2 of 5')}<div class="grow"><h3>Caught!</h3><div style="height:74cqw">${animal('badger',P[2].w,{pie:1})}</div><div style="font-size:9cqw;font-weight:800">No points this time</div></div>`,'--cy')]],
+['The winner','After five rounds, the top score gets the pie.',
+ tv(gold,`<div class="at big" style="left:0;right:0;top:4cqw;text-align:center;font-size:7.4cqw">Ana wins the pie!</div>
+ <div class="at" style="left:8cqw;right:8cqw;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);gap:1.4cqw;align-items:end;text-align:center">${[[P[1],7,8],[P[0],10,14],[P[3],5,5.5],[P[2],4,4]].map(([p,t,h])=>`<div><div style="height:${p.n=='Ana'?25:18}cqw">${animal(p.k,p.w,{happy:1,pie:p.n=='Ana'})}</div><div style="height:${h+3}cqw;background:var(${p.c});border:.35cqw solid var(--ink);border-bottom:0;border-radius:1.4cqw 1.4cqw 0 0;padding-top:.8cqw;font-size:2.7cqw;font-weight:800">${p.n} ${t}</div></div>`).join('')}</div>`),
+ [ph('Winner',`${top('Ana','10 points')}<div class="grow"><h3>You win!</h3><div style="height:80cqw">${animal('rabbit',P[0].w,{pie:1,happy:1})}</div></div><div class="btn go">Play again</div>`,'--ana'),
+  ph('Second place',`${top('Ben','7 points')}<div class="grow"><h3>So close!</h3><div style="height:80cqw">${animal('duck',P[1].w)}</div></div><div class="btn go">Play again</div>`,'--ben')]]];
+const bands=['#fff8ea','#e4daf5','#fde4e0','#dcf0f6','#fff0c4','#fff8ea'];
+document.getElementById('main').innerHTML=S.map(([h,n,t,p],i)=>`<section style="background:${bands[i]}"><div><h2>${h}</h2><p class="note">${n}</p><div class="set">${t}<div class="phones">${p.join('')}</div></div></div></section>`).join('');
+// the join screen shows an empty fourth seat
+const seat=document.querySelectorAll('section:first-child .who')[3];seat.querySelector('.a').style.opacity=.3;
+}</script></body></html>
