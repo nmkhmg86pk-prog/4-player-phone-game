@@ -62,16 +62,18 @@ button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:tran
 .result{position:absolute;left:18cqw;width:64cqw;top:15cqw;padding:2.6cqw 3.4cqw;display:grid;gap:1.2cqw}
 .res{display:grid;grid-template-columns:17.5cqw auto 1fr;align-items:center;gap:1.2cqw;font-size:2.8cqw}
 
-/* Where Is It? on the TV */
-.blur,.photo{position:absolute;inset:0;width:100%;height:100%}.blur{object-fit:cover;filter:blur(2cqw) brightness(.6);transform:scale(1.1)}.photo{object-fit:contain}
+/* Where Is It? on the TV. Google's logo and credits sit along the bottom: keep them clear. */
+.gmap,.gstreet{width:100%;height:100%}.fullstreet,.bigmap,.mapbox,.side #street{isolation:isolate}.fullstreet{position:absolute;inset:0}
 .spot{right:2cqw;top:2cqw;width:9cqw;height:7.4cqw}
-.strip{position:absolute;left:0;right:0;bottom:1.6cqw;display:flex;justify-content:center;gap:1.6cqw}.strip .tag{font-size:2.4cqw}
+.chips{position:absolute;left:2cqw;top:8.4cqw;display:grid;gap:.8cqw;justify-items:start;pointer-events:none}.chips .tag{font-size:2cqw}
 .bigmap{position:absolute;left:0;top:0;width:60cqw;height:100%}
 .side{position:absolute;left:60cqw;right:0;top:0;bottom:0;background:var(--paper);border-left:.4cqw solid var(--ink);padding:1.6cqw;display:flex;flex-direction:column;gap:1cqw}
-.side img{width:100%;height:21cqw;object-fit:cover;border:.35cqw solid var(--ink);border-radius:1.4cqw}
+.side #street{height:22cqw;border:.35cqw solid var(--ink)}
 .spotname{font-size:2.9cqw;font-weight:800;line-height:1.05}
 .side .res{grid-template-columns:1fr auto 7.5cqw;border:.35cqw solid var(--ink);border-radius:1.2cqw;padding:.7cqw 1.2cqw .5cqw;font-size:2.2cqw}.side .res b:last-child{text-align:right}
-.lead{font-size:2cqw}.side small{margin-top:auto;font-size:1.25cqw;font-weight:500;overflow-wrap:anywhere}
+.lead{font-size:2cqw}
+.setup{position:absolute;left:18cqw;right:18cqw;top:7cqw;background:var(--paper);border:.4cqw solid var(--ink);border-radius:2.4cqw;padding:3cqw;font-size:2cqw;display:grid;gap:1.6cqw}.setup h2{font-size:4cqw}.setup .bad{color:#a8322e}
+.setup form{display:flex;gap:1.4cqw}.setup input{flex:1;min-width:0;font:inherit;padding:1cqw 1.4cqw;border:.35cqw solid var(--ink);border-radius:1.2cqw;background:#fff;color:var(--ink)}.setup .btn{font-size:2.2cqw;padding:1cqw 2.4cqw;width:auto;border:.35cqw solid var(--ink);border-radius:1.2cqw}
 
 /* Phone and front page: sized in --u so they fit short and wide screens too */
 .phone{--u:min(1vw,.55vh,5px);--u:min(1vw,.55dvh,5px);background:var(--lilac);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
@@ -92,16 +94,11 @@ button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:tran
 .field{background:#fff;text-align:center;font-size:max(18px,calc(8*var(--u)));user-select:text;-webkit-user-select:text}
 label{font-weight:800}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:calc(3*var(--u))}
-.credits{display:block;margin-top:10px;color:inherit;font-size:14px;text-align:center}
-
 /* Map on the phone */
 .mapping .top{font-size:19px}
-.mapbox{position:relative;flex:1;min-height:0;border:4px solid var(--ink);border-radius:22px;overflow:hidden}
-#pinmap{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
-#peek{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:var(--ink)}
-.zoom{position:absolute;right:10px;top:10px;display:grid;gap:8px}#peek:not([hidden])~.zoom{display:none}
-.zoom button{width:48px;height:48px;border:3px solid var(--ink);border-radius:14px;background:var(--paper);font-size:28px;font-weight:800;line-height:1}
-.mapping .btn{font-size:21px;padding:10px;border-width:4px;border-radius:20px}
+.mapbox{position:relative;flex:1;min-height:0;border:4px solid var(--ink);overflow:hidden}
+.steer{display:grid;grid-template-columns:1fr 1.5fr 1fr 2fr;gap:8px}
+.mapping .btn{font-size:20px;padding:12px 4px;border-width:4px;border-radius:20px}
 
 /* Thumb pad and buttons */
 .phone.pad{position:fixed;inset:0;overflow:hidden;overscroll-behavior:none}

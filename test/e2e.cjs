@@ -11,7 +11,7 @@ const http = require('http'), fs = require('fs'), path = require('path'), assert
 const { chromium, devices } = require('playwright');
 const { PeerServer } = require('peer');
 const ROOT = path.join(__dirname, '..'), SHOTS = process.env.SHOTS, PART = process.argv[2], DROPS = PART === 'drops', END = PART === 'end', BROKER = { match: 9017, drops: 9018, end: 9019, paint: 9020, race: 9021, where: 9022 }[PART];
-const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.jpg': 'image/jpeg' };
+const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
 const web = http.createServer((q, r) => {
   const f = path.join(ROOT, path.normalize(new URL(q.url, 'http://x').pathname).replace(/\/$/, '/index.html'));
   fs.readFile(f, (e, d) => { r.writeHead(e ? 404 : 200, { 'content-type': MIME[path.extname(f)] || 'text/plain' }); r.end(e ? '' : d); });
@@ -61,44 +61,49 @@ async function paint({ tv, browser, shot, watch, errors, link, live }) {
 }
 async function where({ tv, browser, shot, watch, errors, link, live }) {
   const has = (p, t, ms = 20000) => p.waitForFunction(x => document.body.innerText.includes(x), t, { timeout: ms });
-  await tv.click('[data-game=where]');
+  // A stand-in for Google, so tests need no key and cost nothing.
+  const fake = fs.readFileSync(path.join(__dirname, 'fake-google.js'), 'utf8'), google = c => c.route('https://maps.googleapis.com/**', r => r.fulfill({ contentType: 'text/javascript', body: (r.request().url().includes('key=bad') ? 'window.fakeBad=1;' : '') + fake }));
+  await google(tv.context());
+  await tv.click('[data-game=where]'); await has(tv, 'Connect Google Street View'); await shot(tv, 'w-setup');
+  await tv.fill('#gkey', 'bad-key'); await tv.click('#keyform button'); await has(tv, 'did not accept'); await shot(tv, 'w-refused');
+  await tv.fill('#gkey', 'good-key'); await tv.click('#keyform button');
   await tv.waitForFunction(() => /^[A-Z]{4}$/.test(document.querySelector('#code')?.textContent));
   const code = await tv.textContent('#code'), phones = [];
   for (const [n, d] of [['Ana', 'iPhone 13'], ['Maximilian', 'iPhone 13 landscape']]) {
-    const p = watch(await (await browser.newContext({ ...devices[d], defaultBrowserType: undefined })).newPage(), n);
+    const c = await browser.newContext({ ...devices[d], defaultBrowserType: undefined }); await google(c);
+    const p = watch(await c.newPage(), n);
     await p.goto(link(code)); await p.fill('#name', n); await p.click('.go'); await has(p, 'You’re the'); phones.push(p);
   }
-  const [a, b] = phones;
-  await shot(tv, 'w-lobby'); await shot(a, 'wp-lobby'); await a.click('.go');
-  await has(tv, 'Photo 1 of 8');
-  const loaded = (p, s) => p.waitForFunction(q => { const i = document.querySelector(q); return i?.complete && i.naturalWidth > 0; }, s, { timeout: 20000 });
-  await loaded(tv, '.photo'); await shot(tv, 'w-look');
-  await a.waitForSelector('#pinmap'); await a.waitForTimeout(400); await shot(a, 'wp-map');
+  const [a, b] = phones, cam = () => tv.evaluate(() => ({ ...fakePano.pov, pano: fakePano.pano }));
+  await shot(tv, 'w-lobby'); await a.click('.go');
+  await has(tv, 'Place 1 of 8: where'); await a.waitForSelector('#mapbox .gmap'); await shot(tv, 'w-look');
+  assert.ok(await tv.evaluate(() => { const r = document.querySelector('#clock').getBoundingClientRect(); return document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2).id === 'clock'; }), 'the clock is not covered'); await shot(a, 'wp-map');
   assert.ok(await a.locator('#lock').isDisabled(), 'no lock before a pin');
-  const tap = async (p, fx, fy) => { const r = await p.locator('#pinmap').boundingBox(); await p.touchscreen.tap(r.x + r.width * fx, r.y + r.height * fy); };
-  // Drag: moves the map without dropping a pin
-  const r = await a.locator('#pinmap').boundingBox();
-  await a.click('[data-z="1.6"]'); await a.click('[data-z="1.6"]');
-  await a.mouse.move(r.x + 150, r.y + 300); await a.mouse.down(); await a.mouse.move(r.x + 120, r.y + 200, { steps: 5 }); await a.mouse.up();
-  assert.ok(await a.locator('#lock').isDisabled(), 'dragging does not pin');
-  await tap(a, .5, .5); await has(a, 'Tap again to move it'); await a.waitForTimeout(300); await shot(a, 'wp-pin');
-  await a.click('#peekbtn'); await loaded(a, '#peek'); await shot(a, 'wp-photo'); await a.click('#peekbtn');
+  const c1 = await cam(); await a.click('[aria-label="Turn right"]'); await tv.waitForTimeout(1500); const c2 = await cam();
+  assert.ok(Math.abs(((c2.heading - c1.heading) % 360 + 360) % 360 - 45) < 2, `turned right ${c1.heading} to ${c2.heading}`);
+  await a.click('[aria-label="Turn left"]'); await tv.waitForTimeout(1500); await a.click('#walk'); await tv.waitForTimeout(500);
+  assert.notEqual((await cam()).pano, c1.pano, 'walked');
+  assert.equal(await tv.evaluate(() => JSON.parse(localStorage['pie-views']).n), 2, 'counts what Google may count');
+  await a.click('#mapbox'); await has(a, 'Tap again to move it');
   await a.click('#lock'); await has(a, 'Locked in!'); await has(tv, 'Ana ✓');
-  await tap(b, .5, .7); await b.waitForTimeout(300); await shot(b, 'wp-land'); await b.click('#lock');
-  await has(tv, 'Near'); await tv.waitForTimeout(600); await shot(tv, 'w-reveal'); await has(a, 'Near'); await a.waitForTimeout(400); await shot(a, 'wp-reveal'); await shot(b, 'wp-reveal-land');
-  console.log('ok joining, map, pin, photo, lock, answer');
+  await b.click('#mapbox'); await has(b, 'Tap again'); await shot(b, 'wp-land'); await b.click('#lock');
+  await tv.waitForSelector('.spotname'); await shot(tv, 'w-reveal'); await has(b, ' km, +'); assert.equal(await tv.evaluate(() => JSON.parse(localStorage['pie-views']).n), 2, 'the answer costs no extra view'); await shot(a, 'wp-reveal');
+  console.log('ok key, joining, turn, walk, pin, lock, answer');
   if (live) { assert.deepEqual(errors, []); console.log('PASS'); process.exit(0); }
-  await a.waitForTimeout(4200); await a.click('.go'); await has(tv, 'Photo 2 of 8');
-  await has(a, 'Tap where you think'); await tap(a, .4, .6); await has(a, 'Tap again'); await a.waitForTimeout(1500);
+  await a.waitForTimeout(4200); await a.click('.go'); await has(tv, 'Place 2 of 8: where');
+  await has(a, 'Tap where you think'); await a.click('#mapbox'); await has(a, 'Tap again'); await a.waitForTimeout(1500);
+  const spot = (await cam()).pano;
   await a.reload(); if (await a.locator('#name').count()) await a.click('.go');
-  await tv.reload(); await has(tv, 'Photo 2 of 8');
-  await a.waitForSelector('#pinmap', { timeout: 30000 }); await has(a, 'Tap again to move it');
-  console.log('ok TV and phone refresh keep the pin');
+  await tv.reload(); await has(tv, 'Place 2 of 8: where'); assert.equal((await cam()).pano, spot);
+  await a.waitForSelector('#mapbox .gmap', { timeout: 30000 }); await has(a, 'Tap again to move it');
+  console.log('ok TV and phone refresh keep the place and the pin');
   await tv.evaluate(() => { const m = JSON.parse(sessionStorage['pie-match']); m.s.round = 8; m.s.left = 3; sessionStorage['pie-match'] = JSON.stringify(m); location.reload(); });
-  await has(tv, 'Near', 40000); await a.waitForTimeout(4500); await a.click('.go');
-  await has(tv, 'wins!'); await shot(tv, 'w-final'); await a.click('text=Play again'); await has(tv, 'Photo 1 of 8');
-  console.log('ok winner, play again');
-  await tv.mouse.move(300, 300); await tv.mouse.move(310, 300); await tv.click('#menu'); await tv.click('#menu'); await shot(tv, 'menu');
+  await tv.waitForSelector('.spotname', { timeout: 40000 }); await a.waitForTimeout(4500); await a.click('.go');
+  await has(tv, 'wins!'); await shot(tv, 'w-final');
+  await tv.evaluate(() => { const v = JSON.parse(localStorage['pie-views']); v.n = 3950; localStorage['pie-views'] = JSON.stringify(v); });
+  await a.waitForFunction(() => !document.querySelector('.go')); console.log('ok winner, and no new game near the free limit');
+  await tv.evaluate(() => localStorage.removeItem('pie-views')); await a.click('text=Play again'); await has(tv, 'Place 1 of 8: where');
+  await tv.mouse.move(300, 300); await tv.mouse.move(310, 300); await tv.click('#menu'); await tv.click('#menu');
   await tv.click('[data-game=paint]'); await a.waitForSelector('.pic'); await has(tv, 'Ana', 30000);
   assert.deepEqual(errors, []); console.log('PASS'); process.exit(0);
 }

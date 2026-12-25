@@ -1,6 +1,6 @@
 // The phone's screens for the action games. Paint the Floor has a thumb pad and a dash
 // button; Animal Race has a run button and a jump button.
-import { esc } from './net.js?v=0614404d';
+import { esc } from './net.js?v=6233645e';
 let last = '', dashAt = 0;
 export const forget = () => { last = ''; };
 

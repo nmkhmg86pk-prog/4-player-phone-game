@@ -1,54 +1,61 @@
-// The rules of Where Is It? No screen or network code here.
-import { Seats } from './seats.js?v=0614404d';
-import { km, BOX, AREAS } from './geo.js?v=0614404d';
+// The rules of Where Is It? No screen, network or Google code here.
+import { Seats } from './seats.js?v=6233645e';
+import { km, BOX, AREAS, TOWNS, PLACES } from './geo.js?v=6233645e';
 
 export const ROUNDS = 8;
-export const TIME = { first: 90, look: 60, reveal: 14 };
+export const STEPS = 12; // how far everyone together may walk from each place
+export const TIME = { look: 90, reveal: 14 };
 export const BEST = 1000;
-// Full points within 3 km, about half at 100 km, almost nothing at 600 km.
-export const points = d => Math.round(BEST * Math.exp(-Math.max(0, d - 3) / 145));
+// Full points within 1 km, about half at 100 km, almost nothing at 600 km.
+export const points = d => Math.round(BEST * Math.exp(-Math.max(0, d - 1) / 145));
 
-// photos: [{id, lat, lon, near, country}]; near is one of the four main areas or another town
 export class Where extends Seats {
-  constructor(rng, saved, photos, used = []) {
-    super(rng, saved || { phase: 'lobby', round: 0, players: [], set: [], pins: {}, locked: {}, gain: {}, dist: {}, left: 0, total: 0, el: 0 });
-    this.photos = photos;
-    this.used = used; // ids shown before, oldest first
+  constructor(rng, saved, used = []) {
+    super(rng, (saved && 'spot' in saved && saved) || { phase: 'lobby', round: 0, players: [], set: [], spot: null, steps: 0, pins: {}, locked: {}, gain: {}, dist: {}, left: 0, total: 0, el: 0 });
+    this.used = used; // towns shown before, oldest first
+    this.key = null; // the Google key the phones need for their map
+    this.closed = false; // no new game while Google is not ready
   }
   enter(phase, seconds) { Object.assign(this.s, { phase, left: seconds, total: seconds, el: 0 }); }
-  get photo() { return this.photos.find(p => p.id === this.s.set[this.s.round - 1]); }
+  get place() { return PLACES.find(p => p.name === this.s.set[this.s.round - 1]); }
 
-  // One photo from around each main area, the rest from all over, newest ones first.
+  // All four main areas, and four towns that have not come up lately.
   choose() {
-    const fresh = list => {
-      const a = list.map(p => [this.used.indexOf(p.id), this.rng(), p]);
-      a.sort((x, y) => x[0] - y[0] || x[1] - y[1]);
-      return a.map(x => x[2].id);
-    };
-    const isArea = p => AREAS.some(h => h.name === p.near);
-    const set = AREAS.flatMap(h => fresh(this.photos.filter(p => p.near === h.name)).slice(0, 1));
-    set.push(...fresh(this.photos.filter(p => !isArea(p))).slice(0, ROUNDS - set.length));
+    const towns = TOWNS.map(t => [this.used.indexOf(t.name), this.rng(), t.name]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(t => t[2]);
+    const set = [...AREAS.map(a => a.name), ...towns.slice(0, ROUNDS - AREAS.length)];
     for (let i = set.length - 1; i > 0; i--) { const j = Math.floor(this.rng() * (i + 1)); [set[i], set[j]] = [set[j], set[i]]; }
     return set;
+  }
+  // A random point to look for a street near, in this round's place.
+  aim() {
+    const [name, lat, lon, r] = this.place.spots[Math.floor(this.rng() * this.place.spots.length)];
+    const a = this.rng() * 2 * Math.PI, d = r * Math.sqrt(this.rng());
+    return { name, lat: lat + d * Math.sin(a) / 111.2, lon: lon + d * Math.cos(a) / (111.2 * Math.cos(lat * Math.PI / 180)) };
   }
 
   start() {
     const { s } = this;
-    if ((s.phase !== 'lobby' && s.phase !== 'final') || !this.online.length) return false;
+    if (this.closed || (s.phase !== 'lobby' && s.phase !== 'final') || !this.online.length) return false;
     s.players = this.online;
     for (const p of s.players) p.score = 0;
     s.set = this.choose();
     s.round = 0;
-    this.nextPhoto();
+    this.next();
     return true;
   }
-  nextPhoto() {
+  next() {
     const { s } = this;
     s.round++;
-    Object.assign(s, { pins: {}, locked: {}, gain: {}, dist: {} });
-    const id = s.set[s.round - 1];
-    this.used = [...this.used.filter(u => u !== id), id];
-    this.enter('look', s.round === 1 ? TIME.first : TIME.look);
+    Object.assign(s, { pins: {}, locked: {}, gain: {}, dist: {}, spot: null, steps: STEPS });
+    const name = s.set[s.round - 1];
+    this.used = [...this.used.filter(u => u !== name), name];
+    this.enter('find', 0);
+  }
+  // The TV found a street: {pano, heading, lat, lon, name}
+  found(spot) {
+    if (this.s.phase !== 'find') return;
+    this.s.spot = spot;
+    this.enter('look', TIME.look);
   }
   reset() { this.s.round = 0; for (const p of this.s.players) p.score = 0; this.enter('lobby', 0); }
 
@@ -72,34 +79,32 @@ export class Where extends Seats {
     const { s } = this;
     this.countGone(dt);
     if (s.phase === 'lobby') { s.players = s.players.filter(p => p.connected || p.goneFor < 20); return; }
-    if (s.phase === 'final' || !this.online.length) return;
+    if (s.phase === 'final' || s.phase === 'find' || !this.online.length) return;
     s.left -= dt; s.el += dt;
     // Once everyone has locked in, leave a moment to change a mistaken tap.
     if (s.phase === 'look' && this.online.every(p => s.locked[p.id])) s.left = Math.min(s.left, 2);
     if (s.left > 0) return;
     if (s.phase === 'look') {
-      const at = this.photo;
       for (const p of s.players) {
         const pin = s.pins[p.id];
-        s.dist[p.id] = pin ? km(pin[0], pin[1], at.lat, at.lon) : null;
+        s.dist[p.id] = pin ? km(pin[0], pin[1], s.spot.lat, s.spot.lon) : null;
         p.score += s.gain[p.id] = pin ? points(s.dist[p.id]) : 0;
       }
       this.enter('reveal', TIME.reveal);
     } else if (s.round >= s.set.length) this.enter('final', 0);
-    else this.nextPhoto();
+    else this.next();
   }
   get top() { return Math.max(0, ...this.s.players.map(p => p.score)); }
+  // "Põlva, Estonia"
+  get label() { return `${this.s.spot.name}, ${this.place.country}`; }
 
   // What a phone may know: never the answer before the reveal.
   view(id) {
     const { s } = this, me = this.player(id);
     if (!me) return null;
-    const v = { game: 'where', phase: s.phase, id, name: me.name, kind: me.kind, score: me.score, round: s.round, rounds: s.set.length, left: Math.max(0, Math.ceil(s.left)) };
-    if (s.phase === 'look') Object.assign(v, { pic: s.set[s.round - 1], locked: !!s.locked[id], pin: s.pins[id] || null });
-    if (s.phase === 'reveal') {
-      const p = this.photo;
-      Object.assign(v, { answer: [p.lat, p.lon], near: p.near, country: p.country, pin: s.pins[id] || null, dist: s.dist[id] ?? null, gain: s.gain[id] ?? 0 });
-    }
+    const v = { game: 'where', phase: s.phase, id, name: me.name, kind: me.kind, score: me.score, round: s.round, rounds: s.set.length, left: Math.max(0, Math.ceil(s.left)), key: this.key, closed: this.closed };
+    if (s.phase === 'look') Object.assign(v, { locked: !!s.locked[id], pin: s.pins[id] || null, steps: s.steps });
+    if (s.phase === 'reveal') Object.assign(v, { answer: [s.spot.lat, s.spot.lon], label: this.label, pin: s.pins[id] || null, dist: s.dist[id] ?? null, gain: s.gain[id] ?? 0 });
     if (s.phase === 'final') v.won = me.score === this.top;
     return v;
   }
