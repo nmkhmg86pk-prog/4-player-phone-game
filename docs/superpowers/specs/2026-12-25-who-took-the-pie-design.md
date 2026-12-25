@@ -1,6 +1,8 @@
 # Who Took the Pie?: design
 
-**Status: approved 2026-12-25.** Next step: mockups of the TV and phone screens, then the build.
+**Status: approved 2026-12-25.** Mockups approved the same day; game built.
+
+**Added while building:** a short rules screen before round 1 (skippable); 40 s for the first secret step; clues appear one at a time; "More time" adds 30 s, twice a round at most; a "Ready to vote" button; the game only pauses for a missing phone when it needs that player's choice, so phones may sleep while people talk; refreshing the TV page keeps the match.
 
 **Intent:** a bluffing party game for three or four people of mixed ages. One device shows the game (shared to a TV); phones are controllers. No app or account. A match lasts about 15 minutes.
 

@@ -1,0 +1,11 @@
+{
+  "name": "who-took-the-pie",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "npx --yes http-server -p 8080 -c-1 .",
+    "test": "node --test test/match.test.js",
+    "e2e": "node test/e2e.cjs match & a=$!; node test/e2e.cjs drops; b=$?; wait $a && exit $b"
+  },
+  "devDependencies": { "peer": "1.0.2" }
+}

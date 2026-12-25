@@ -1,0 +1,103 @@
+// Real browsers: one TV and four phones.
+//   node test/e2e.cjs match   five rounds and play again
+//   node test/e2e.cjs drops   wrong code, full room, refreshes and drop-outs
+// Uses a matchmaking server on this computer, so it does not test the public one.
+const http = require('http'), fs = require('fs'), path = require('path'), assert = require('assert/strict');
+const { chromium, devices } = require('playwright');
+const { PeerServer } = require('peer');
+const ROOT = path.join(__dirname, '..'), SHOTS = process.env.SHOTS, DROPS = process.argv[2] === 'drops', BROKER = DROPS ? 9018 : 9017;
+const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
+const web = http.createServer((q, r) => {
+  const f = path.join(ROOT, path.normalize(new URL(q.url, 'http://x').pathname).replace(/\/$/, '/index.html'));
+  fs.readFile(f, (e, d) => { r.writeHead(e ? 404 : 200, { 'content-type': MIME[path.extname(f)] || 'text/plain' }); r.end(e ? '' : d); });
+});
+(async () => {
+  PeerServer({ port: BROKER, host: '127.0.0.1', path: '/' });
+  await new Promise(r => web.listen(0, '127.0.0.1', r));
+  const base = `http://127.0.0.1:${web.address().port}/`;
+  const browser = await chromium.launch({ args: ['--disable-features=WebRtcHideLocalIpsWithMdns'] });
+  const errors = [], watch = (p, n) => { p.on('pageerror', e => errors.push(`${n}: ${e.message}`)); p.on('response', r => r.status() >= 400 && errors.push(`${n}: ${r.status()} ${r.url()}`)); return p; };
+  const tv = watch(await browser.newPage({ viewport: { width: 1280, height: 720 } }), 'tv');
+  const shot = async (p, n) => { if (SHOTS) { await p.waitForTimeout(700); await p.screenshot({ path: `${SHOTS}/${n}.png` }); } };
+  await tv.goto(`${base}?broker=${BROKER}`);
+  await shot(tv, 'front');
+  await tv.click('#host');
+  await tv.waitForFunction(() => /^[A-Z]{4}$/.test(document.querySelector('#code')?.textContent));
+  const code = await tv.textContent('#code');
+  const link = `${base}play.html?r=${code}&broker=${BROKER}`;
+
+  const join = async (name, device = 'iPhone 13') => {
+    const ctx = await browser.newContext({ ...devices[device], defaultBrowserType: undefined });
+    const p = watch(await ctx.newPage(), name);
+    await p.goto(link); await p.fill('#name', name);
+    if (name === 'Ana') await shot(p, 'p-form');
+    await p.click('.go'); return p;
+  };
+  const has = (p, t, ms = 20000) => p.waitForFunction(x => document.body.innerText.includes(x), t, { timeout: ms });
+  const phones = [];
+  for (const [n, d] of [['Ana', 'iPhone 13'], ['Maximilian', 'iPhone SE'], ['<b>Cy', 'Pixel 7'], ['Dee', 'iPhone 13 landscape']]) { phones.push(await join(n, d)); await has(phones.at(-1), 'You’re the'); }
+  assert.equal(await tv.locator('.tag b').count(), 0, 'names are shown as text');
+  await shot(tv, 'lobby'); await shot(phones[0], 'p-lobby');
+
+  if (DROPS) {
+  const fifth = await join('Eve'); await has(fifth, 'already has four'); await fifth.context().close();
+  const lost = watch(await browser.newPage(), 'lost');
+  await lost.goto(`${base}play.html?r=ZZZZ&broker=${BROKER}`); await lost.fill('#name', 'Zed'); await lost.click('.go');
+  await has(lost, 'No game found', 30000); await lost.close();
+  console.log('ok full room, wrong code');
+  }
+
+  await phones[0].click('.go');
+  const tap = (p, a) => p.click(`[data-act*='${a}']`);
+  for (let round = 1; round <= (DROPS ? 2 : 5); round++) {
+    await has(tv, round === 1 ? 'Someone took the pie!' : round === 5 ? 'double points' : `Round ${round} of 5`);
+    if (round === 1) { await shot(tv, 'intro'); await shot(phones[0], 'p-intro'); await tv.waitForTimeout(1200); await phones[1].click('text=Skip the rules'); }
+    await Promise.all(phones.map(p => p.waitForSelector('.three')));
+    const roles = await Promise.all(phones.map(p => p.textContent('h3')));
+    const thief = roles.findIndex(r => r.includes('thief'));
+    assert.equal(roles.filter(r => r.includes('thief')).length, 1);
+    if (round === 1) {
+      await shot(tv, 'secret'); for (let i = 0; i < 4; i++) await shot(phones[i], `p-secret${i}`);
+    }
+    if (DROPS && round === 1) {
+      await phones[2].reload(); await phones[2].waitForSelector('.three');
+      console.log('ok phone refresh keeps its seat');
+      await phones[1].context().setOffline(true); // signalling only; close the page to cut the link
+      const ctx = phones[1].context(); await phones[1].goto('about:blank');
+      await has(tv, 'Waiting for Maximilian'); await shot(tv, 'waiting'); await shot(phones[0], 'p-waiting');
+      await ctx.setOffline(false); await phones[1].goto(link); // a fresh scan
+      if (await phones[1].locator('#name').count()) await phones[1].click('.go');
+      await phones[1].waitForSelector('.three');
+      assert.equal(await phones[1].textContent('h3'), roles[1]);
+      console.log('ok drop-out pauses, then resumes with the same role');
+    }
+    for (let i = 0; i < 4; i++) { await tap(phones[i], '"v":"pond"'); await phones[i].locator('.three').nth(1).locator('button').nth(1).click(); }
+    await has(tv, 'Here come the clues');
+    if (DROPS && round === 2) {
+      await tv.reload(); await Promise.all(phones.map(p => p.waitForSelector('.two', { timeout: 40000 })));
+      assert.equal(await tv.evaluate(() => JSON.parse(sessionStorage['pie-match']).code), code);
+      console.log('ok TV refresh keeps the game');
+    }
+    await has(tv, 'One clue is fake!');
+    if (round === 1) { await shot(tv, 'talk'); for (let i = 0; i < 4; i++) await shot(phones[i], `p-talk${i}`); }
+    for (const p of phones) await tap(p, 'ready');
+    await has(tv, 'Who took the pie?');
+    if (round === 1) { await shot(phones[0], 'p-vote'); await shot(phones[3], 'p-vote3'); }
+    const name = ['Ana', 'Maximilian', '<b>Cy', 'Dee'][thief];
+    for (let i = 0; i < 4; i++) await phones[i].locator('.face', { hasText: round === 2 && i !== thief ? ['Ana', 'Maximilian', '<b>Cy', 'Dee'].find((_, j) => j !== i && j !== thief) : name }).or(phones[i].locator('.face')).first().click();
+    if (round === 1) await shot(tv, 'vote');
+    await has(tv, 'The thief was...');
+    assert.ok(!(await phones[0].innerText('body')).includes('Fooled'));
+    await has(tv, `It was ${name}!`);
+    if (round < 3) { await tv.waitForTimeout(900); await shot(tv, `reveal${round}`); await shot(phones[thief], `p-reveal${round}`); }
+    await phones[0].locator('.go:not([disabled])').click();
+  }
+  if (!DROPS) {
+  await has(tv, 'pie!'); await shot(tv, 'final'); await shot(phones[0], 'p-final');
+  await phones[0].click('.go'); await has(tv, 'Someone took the pie!');
+  console.log('ok five rounds, winner, play again');
+  }
+  for (const [i, p] of phones.entries()) assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `phone ${i} scrolls sideways`);
+  assert.deepEqual(errors, []);
+  console.log('PASS'); process.exit(0);
+})().catch(e => { console.error('FAIL', e); process.exit(1); });
