@@ -6,6 +6,7 @@ Party games where phones are the controllers and one device is the screen shared
 - **Animal Race** (1 to 4 players): tap to run, jump over logs and puddles, first to the finish wins.
 - **Where Is It?** (1 to 4 players): look around in Google Street View somewhere in Finland or Estonia, drop your pin on the map, closest wins.
 - **Who Took the Pie?** (3 or 4 players): a bluffing game about finding the pie thief.
+- **Hollow Oak** (1 to 4 players): climb a hollow tree together, 20 levels of jumping and helping each other. It lives in its own folder, `hollow-oak/`.
 
 **To play:** open the site on a laptop, pick a game, and scan the code with each phone. Everyone needs internet, and the same Wi-Fi works best.
 

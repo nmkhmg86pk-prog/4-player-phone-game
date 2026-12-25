@@ -34,6 +34,7 @@ button:disabled{opacity:.55}
 #pick p{max-width:27em}
 #pick div{display:flex;flex-wrap:wrap;gap:12px}
 #pick div button+button{background:var(--amber)}
+#others{color:var(--cream);font-weight:700;padding:12px 0;text-underline-offset:4px}
 #codeBox{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--heart);padding:16px;border-radius:20px}#codeBox label{width:100%;font-weight:700}
 #code{font:700 26px/1 "Atkinson Hyperlegible",Verdana,sans-serif;letter-spacing:.12em;text-transform:uppercase;width:7em;height:56px;padding:0 14px;border-radius:16px;border:0;background:var(--cream);color:var(--ink);user-select:text;-webkit-user-select:text}
 </style>
@@ -43,6 +44,7 @@ button:disabled{opacity:.55}
   <p>Four friends climb an old tree. None of them can do it alone. For one to four players.</p>
   <div><button id="asTv">Use as the big screen</button><button id="asPhone">Use as a controller</button></div>
   <form id="codeBox" hidden><label for="code">Code from the big screen</label><input id="code" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false"><button>Join</button></form>
+  <a id="others" href="../">Other games</a>
 </main>
 
 <style>

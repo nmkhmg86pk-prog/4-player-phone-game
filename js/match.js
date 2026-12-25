@@ -1,6 +1,6 @@
 // The rules of Who Took the Pie? No screen or network code here.
 // All state lives in `this.s`, plain data, so the TV can save and restore it.
-import { Seats } from './seats.js?v=897fccc7';
+import { Seats } from './seats.js?v=f96c58bf';
 export const TRAITS = ['hat', 'boots', 'scarf'];
 export const PLACES = ['garden', 'pond', 'library'];
 export const SNACKS = ['apple', 'cookie', 'cheese'];

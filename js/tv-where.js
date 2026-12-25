@@ -1,11 +1,11 @@
-import { Where, far, ROUNDS, STEPS } from './where.js?v=897fccc7';
-import { loadGoogle, PinMap, Street } from './google.js?v=897fccc7';
-import { openRoom } from './host.js?v=897fccc7';
-import { esc, store } from './net.js?v=897fccc7';
-import { $, SKY, title, fit, list, lobby, podium, offline, put } from './tv-ui.js?v=897fccc7';
-import { COLOR } from './tv-arcade.js?v=897fccc7';
-import * as sound from './sound.js?v=897fccc7';
-import { setScene } from './music.js?v=897fccc7';
+import { Where, far, ROUNDS, STEPS } from './where.js?v=f96c58bf';
+import { loadGoogle, PinMap, Street } from './google.js?v=f96c58bf';
+import { openRoom } from './host.js?v=f96c58bf';
+import { esc, store } from './net.js?v=f96c58bf';
+import { $, SKY, title, fit, list, lobby, podium, offline, put } from './tv-ui.js?v=f96c58bf';
+import { COLOR } from './tv-arcade.js?v=f96c58bf';
+import * as sound from './sound.js?v=f96c58bf';
+import { setScene } from './music.js?v=f96c58bf';
 
 // Google gives 5000 Street View pictures a month for free. Stop well before that.
 const FREE = 4000, GAME = ROUNDS * (STEPS + 1);

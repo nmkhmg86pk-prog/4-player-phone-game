@@ -1,5 +1,5 @@
 // Pieces shared by the TV screens of both games.
-import { esc, testQuery } from './net.js?v=897fccc7';
+import { esc, testQuery } from './net.js?v=f96c58bf';
 export const $ = id => document.getElementById(id);
 export const SKY = {
   day: { sky: '#c3e4f1', far: '#cfe8c4', mid: '#bfe0bb', near: '#a9d3a5', tree: '#8cc293' },

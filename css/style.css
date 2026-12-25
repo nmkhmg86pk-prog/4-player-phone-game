@@ -119,5 +119,6 @@ label{font-weight:800}
 .padwrap.duo{grid-template-rows:none;grid-template-columns:1fr 1fr}
 .games{display:grid;grid-template-columns:repeat(2,1fr);gap:calc(3*var(--u))}
 .games .btn{font-size:max(15px,calc(5.4*var(--u)));padding:calc(3*var(--u)) calc(1.5*var(--u));flex-direction:column;gap:calc(2*var(--u));justify-content:start;line-height:1.1}.games .btn div{height:calc(20*var(--u));width:100%}.games small{font-size:max(14px,calc(4.6*var(--u)));font-weight:600}
+.games .wide{grid-column:1/-1;flex-direction:row;justify-content:center;gap:calc(4*var(--u))}.games .wide div{width:auto}.games .wide svg{height:100%;display:block}.games .wide small{display:block}
 @media(orientation:landscape) and (max-height:500px) and (min-width:480px) and (pointer:coarse){.phone:not(.pad)::before{content:'Turn your phone upright for bigger buttons';display:block;text-align:center;padding:8px;background:var(--ink);color:var(--paper);font-weight:700}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

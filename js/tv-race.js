@@ -1,7 +1,7 @@
-import { Race, LENGTH, PLACES } from './race.js?v=897fccc7';
-import { arcade, sprites, picture, label, W, H, COLOR } from './tv-arcade.js?v=897fccc7';
-import { testSeconds } from './net.js?v=897fccc7';
-import * as sound from './sound.js?v=897fccc7';
+import { Race, LENGTH, PLACES } from './race.js?v=f96c58bf';
+import { arcade, sprites, picture, label, W, H, COLOR } from './tv-arcade.js?v=f96c58bf';
+import { testSeconds } from './net.js?v=f96c58bf';
+import * as sound from './sound.js?v=f96c58bf';
 
 const LANE = H / 4, HOME = 480, SPREAD = 420;
 const GRASS = ['#fbd9df', '#ffedb8', '#d5e2fa', '#d8efd3'];

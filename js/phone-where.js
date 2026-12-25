@@ -1,8 +1,8 @@
 // The phone's screens for Where Is It?: a Google map to drop a pin on, and buttons that
 // turn and walk the street on the TV.
-import { esc } from './net.js?v=897fccc7';
-import { loadGoogle, PinMap } from './google.js?v=897fccc7';
-import { far } from './where.js?v=897fccc7';
+import { esc } from './net.js?v=f96c58bf';
+import { loadGoogle, PinMap } from './google.js?v=f96c58bf';
+import { far } from './where.js?v=f96c58bf';
 const COLOR = ['#f58ea2', '#ffc93c', '#7ea9ef', '#84cc7b'];
 let last = '', map = null, asked = false, pinned = false, now = null, tell = null, note = '';
 export const forget = () => { last = ''; };

@@ -1,6 +1,6 @@
-import { BUILD, joinRoom, cleanCode, stayAwake, esc, store, testQuery } from './net.js?v=897fccc7';
-import * as arcade from './phone-arcade.js?v=897fccc7';
-import * as whereGame from './phone-where.js?v=897fccc7';
+import { BUILD, joinRoom, cleanCode, stayAwake, esc, store, testQuery } from './net.js?v=f96c58bf';
+import * as arcade from './phone-arcade.js?v=f96c58bf';
+import * as whereGame from './phone-where.js?v=f96c58bf';
 const forgetGames = () => { arcade.forget(); whereGame.forget(); };
 
 const app = document.getElementById('app');
