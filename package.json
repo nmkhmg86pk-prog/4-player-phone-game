@@ -5,7 +5,7 @@
   "scripts": {
     "start": "npx --yes http-server -p 8080 -c-1 .",
     "test": "node --test test/match.test.js",
-    "e2e": "node test/e2e.cjs match & a=$!; node test/e2e.cjs drops; b=$?; wait $a && exit $b"
+    "e2e": "node test/e2e.cjs match & a=$!; node test/e2e.cjs end & b=$!; node test/e2e.cjs drops; c=$?; wait $a && wait $b && exit $c"
   },
   "devDependencies": { "peer": "1.0.2" }
 }
